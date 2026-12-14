@@ -41,6 +41,33 @@
       <p class="role"><strong>Founding Engineer · Lightreach</strong><span>Dec 2025 – Dec 2026</span></p>
     </div>
     <p class="intro">AI product engineer in Metro Manila. I build full-stack apps, data pipelines, and AI workflows.</p></div>
+    <div class="intro-widgets">
+      <div class="intro-widget-picker" aria-label="Get to know me" hidden>
+        <button type="button" data-intro="intro-start" aria-controls="intro-start" aria-pressed="true"><span aria-hidden="true">↗</span> Start here</button>
+        <button type="button" data-intro="intro-build" aria-controls="intro-build" aria-pressed="false"><span aria-hidden="true">&gt;_</span> How I build</button>
+        <button type="button" data-intro="intro-photo" aria-controls="intro-photo" aria-pressed="false"><span aria-hidden="true">◎</span> Off the clock</button>
+      </div>
+      <div class="intro-widget-panel">
+        <article id="intro-start">
+          <div class="intro-widget-meta"><span>Metro Manila, PH</span><time id="manila-clock" aria-label="Local time in Metro Manila"></time></div>
+          <h2>Hi, I’m JC.</h2>
+          <p>My Lightreach work spans client features, AI workflows, and the data they depend on.</p>
+          <a href="#work">See my work <span aria-hidden="true">↓</span></a>
+        </article>
+        <article id="intro-build" hidden>
+          <div class="intro-widget-meta"><span>My engineering workflow</span></div>
+          <h2>Start with evidence.</h2>
+          <ol class="intro-flow" aria-label="Engineering workflow"><li>Collect</li><li>Deduplicate</li><li>Rank</li><li>Draft</li></ol>
+          <a href="#workflow-lab">Try the signal demo <span aria-hidden="true">↓</span></a>
+        </article>
+        <article id="intro-photo" hidden>
+          <div class="intro-widget-meta"><span>Photography</span></div>
+          <h2>Street and travel frames.</h2>
+          <p>I share photographs as @jcmerollin.</p>
+          <a href="https://unsplash.com/@jcmerollin">Browse my photos <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </div>
     <div class="profile-links" aria-label="Find me elsewhere">
       <a class="profile-card" href="https://github.com/bayocotjc">
         <span class="profile-mark code-mark" aria-hidden="true">&gt;_</span>
@@ -239,6 +266,7 @@
     if (!themeChoice) applyTheme(event.matches ? "dark" : "light");
   });
 </script>
+<script src="intro-widgets.js" defer></script>
 <script src="workflow-lab.js" defer></script>
 </body>
 </html>
