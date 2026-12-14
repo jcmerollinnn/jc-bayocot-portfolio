@@ -64,6 +64,14 @@
     </div>
     <aside class="contribution-index" aria-labelledby="contribution-index-title">
       <p class="section-eyebrow" id="contribution-index-title">Selected contributions · Lightreach</p>
+      <figure class="signal-figure">
+        <div class="signal-stage">
+          <div class="signal-fallback" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <canvas aria-hidden="true"></canvas>
+          <button type="button" class="signal-toggle" hidden>Pause motion</button>
+        </div>
+        <figcaption><span>Collect</span><span>Deduplicate</span><span>Rank</span></figcaption>
+      </figure>
       <a href="#conversation" class="contribution-item"><span class="contribution-icon contribution-logo" aria-hidden="true"><img src="assets/actionairy.svg" alt="" width="28" height="28"></span><span><strong>Actionairy</strong><small>Onboarding, voice demos, and integrations.</small></span></a>
       <a href="#signal-crawl" class="contribution-item"><span class="contribution-icon pipeline-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="6" height="6" rx="1.5"/><rect x="15.5" y="15.5" width="6" height="6" rx="1.5"/><path d="M5.5 8.5v7a3 3 0 0 0 3 3h7M8.5 5.5h7a3 3 0 0 1 3 3v7"/></svg></span><span><strong>Signal/Crawl</strong><small>Research collection, deduplication, and ranking.</small></span></a>
       <a href="#delivery" class="contribution-item"><span class="contribution-icon contribution-logo" aria-hidden="true"><img src="assets/setmaker.png" alt="" width="28" height="28"></span><span><strong>Setmaker</strong><small>Client-facing features and production fixes.</small></span></a>
@@ -106,6 +114,7 @@
     <article class="case pipeline-case">
       <div class="copy">
         <p>I built and tested Python components that collected research through SerpAPI and Firecrawl, removed repeat evidence across runs, and ranked distinct opportunities.</p>
+        <p class="signal-design-note">The hero shows several research paths converging into one ranked signal, a visual shorthand for the pipeline I helped build. I used the portfolio’s forest green for incoming evidence and warm amber to mark the result.</p>
         <a class="project-source" href="https://www.actionairy.com/">About Actionairy ↗</a>
       </div>
     </article>
@@ -238,5 +247,6 @@
 </script>
 
 <script type="module" src="assets/ui.js"></script>
+<script type="module" async src="assets/signal-scene.js"></script>
 </body>
 </html>

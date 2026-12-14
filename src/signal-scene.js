@@ -1,0 +1,132 @@
+import * as THREE from 'three';
+import { createSpring } from './motion-spring';
+
+// Adapts the depth, streak, and opacity treatment of ThreeUI's Particle Network.
+// See THIRD_PARTY_NOTICES.md for attribution. The pipeline geometry is original.
+const stage = document.querySelector('.signal-stage');
+const toggle = stage.querySelector('button');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function mount() {
+  const canvas = stage.querySelector('canvas');
+  const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
+  if (!context) return;
+  const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true });
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-4, 4, 1.8, -1.8, .1, 40);
+  camera.position.set(0, 3.5, 8);
+  camera.lookAt(0, 0, 0);
+  const field = new THREE.Group();
+  scene.add(field);
+  scene.add(new THREE.HemisphereLight(0xe5f6dc, 0x346850, 2));
+  const key = new THREE.DirectionalLight(0xffe3a2, 2);
+  key.position.set(4, 6, 4);
+  scene.add(key);
+
+  const jade = new THREE.MeshStandardMaterial({ color: 0x70be95, roughness: .44 });
+  const amber = new THREE.MeshStandardMaterial({ color: 0xe4b96e, roughness: .38 });
+  const lineMaterial = new THREE.LineBasicMaterial({ color: 0x84c4a7, transparent: true, opacity: .35 });
+  const routes = Array.from({ length: 8 }, (_, i) => {
+    const angle = i * Math.PI / 4;
+    return new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-3.1, Math.sin(angle) * .85, Math.cos(angle) * 1.1),
+      new THREE.Vector3(-1.7, Math.sin(angle) * .62, Math.cos(angle) * .76),
+      new THREE.Vector3(-.25, Math.sin(angle) * .37, Math.cos(angle) * .44),
+      new THREE.Vector3(1.05, 0, 0),
+      new THREE.Vector3(3.15, 0, 0),
+    ]);
+  });
+  for (const route of routes) {
+    field.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(route.getPoints(45)), lineMaterial));
+  }
+  const ring = new THREE.TorusGeometry(.65, .022, 8, 56);
+  for (const x of [-1.45, -.65, .15]) {
+    const gate = new THREE.Mesh(ring, jade);
+    gate.position.x = x;
+    gate.rotation.y = Math.PI / 2;
+    field.add(gate);
+  }
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(.3, 1), amber);
+  core.position.x = 2.45;
+  field.add(core);
+  const moteGeometry = new THREE.SphereGeometry(.047, 8, 6);
+  const motes = Array.from({ length: 24 }, (_, i) => {
+    const mesh = new THREE.Mesh(moteGeometry, i % 4 === 0 ? amber : jade);
+    field.add(mesh);
+    return mesh;
+  });
+  const tilt = createSpring({ stiffness: 260, damping: 24 });
+  let target = 0;
+  let time = 0;
+  let last = null;
+  let frame = 0;
+  let visible = true;
+  let paused = reducedMotion.matches;
+  let contextLost = false;
+
+  function paint(delta = 0) {
+    field.rotation.y = tilt.step(paused ? 0 : target, delta);
+    core.rotation.set(time * .55, time * .85, .25);
+    motes.forEach((mesh, i) => {
+      const phase = (time * (.11 + (i % 3) * .018) + i * .381966) % 1;
+      const p = routes[i % routes.length].getPoint(phase);
+      mesh.position.copy(p);
+      const fade = Math.min(1, phase * 12, (1 - phase) * 14);
+      mesh.scale.set(1.8 * fade, fade, fade);
+    });
+    renderer.render(scene, camera);
+  }
+
+  function tick(now) {
+    const delta = last === null ? 0 : Math.min(.05, (now - last) / 1000);
+    last = now;
+    time += delta;
+    paint(delta);
+    frame = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    last = null;
+    if (!contextLost && !paused && visible && !document.hidden) frame = requestAnimationFrame(tick);
+    toggle.textContent = paused ? 'Play motion' : 'Pause motion';
+  }
+
+  new ResizeObserver(([entry]) => {
+    const { width, height } = entry.contentRect;
+    if (contextLost || !width || !height) return;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+    renderer.setSize(width, height, false);
+    const halfHeight = Math.max(1.55, 3.8 * height / width);
+    camera.top = halfHeight;
+    camera.bottom = -halfHeight;
+    camera.left = -halfHeight * width / height;
+    camera.right = -camera.left;
+    camera.updateProjectionMatrix();
+    paint();
+    stage.classList.add('is-rendered');
+    toggle.hidden = false;
+  }).observe(stage);
+
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(stage);
+  document.addEventListener('visibilitychange', sync);
+  reducedMotion.addEventListener('change', event => { paused = event.matches; sync(); });
+  stage.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse') target = (event.offsetX / stage.clientWidth - .5) * .34;
+  });
+  stage.addEventListener('pointerleave', () => { target = 0; });
+  toggle.addEventListener('click', () => { paused = !paused; sync(); });
+  canvas.addEventListener('webglcontextlost', () => {
+    contextLost = true;
+    sync();
+    stage.classList.remove('is-rendered');
+    toggle.hidden = true;
+  });
+  sync();
+}
+
+try {
+  mount();
+} catch {
+  // The HTML diagram remains visible when WebGL cannot initialize.
+}
