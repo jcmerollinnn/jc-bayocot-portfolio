@@ -12,7 +12,7 @@ export function RoamingPet() {
   const pet = useRef(null);
   const canvas = useRef(null);
   const restore = useRef(null);
-  const motion = useRef({ x: 24, direction: 1, hover: false, reactionUntil: 0 });
+  const motion = useRef({ x: 24, direction: 1, hover: false, reactionUntil: 0, hopTime: 0 });
   const greetingTimer = useRef();
   const greetingCount = useRef(0);
 
@@ -54,9 +54,9 @@ export function RoamingPet() {
       const shell = dark() ? '#9ac4a7' : '#50866b';
       const edge = dark() ? '#d2e8d5' : '#294b38';
       const happy = now < state.reactionUntil;
-      const greetingStarted = state.reactionUntil - GREETING_DURATION;
       // The sprite hops inside its hit area so the button remains easy to click.
-      const hopTarget = happy && now - greetingStarted < 90 ? -8 : 0;
+      const hopTarget = state.hopTime > 0 ? -8 : 0;
+      state.hopTime = paused ? 0 : Math.max(0, state.hopTime - delta);
       const lift = paused ? 0 : Math.min(0, hop.step(hopTarget, delta));
       canvas.current.style.transform = `translateY(${lift}px)`;
       const step = walking ? Math.floor(elapsed * 7) % 2 : 0;
@@ -91,6 +91,7 @@ export function RoamingPet() {
 
   const greet = text => {
     motion.current.reactionUntil = performance.now() + GREETING_DURATION;
+    motion.current.hopTime = .09;
     setMessage(text || ['Hi!', 'Enjoy exploring.', 'Thanks for stopping by.'][greetingCount.current++ % 3]);
     clearTimeout(greetingTimer.current);
     greetingTimer.current = setTimeout(() => setMessage(''), 2600);
