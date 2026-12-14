@@ -1,1 +1,10 @@
 README.md
+node_modules
+src
+package.json
+package-lock.json
+tailwind.config.cjs
+.gitignore
+components.json
+THIRD_PARTY_NOTICES.md
+build.mjs

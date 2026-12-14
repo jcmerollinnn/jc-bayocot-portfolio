@@ -21,13 +21,14 @@
     ? themeChoice : preferredTheme.matches ? "dark" : "light";
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;650;700;750&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/ui.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="personal" id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
   <a class="brand" href="#top" aria-label="Juan Carlos Bayocot, home">JC.</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#workflow-lab">Demo</a><a href="#stack">Skills</a><a href="#contact">Contact</a><button class="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false">
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#workflow-lab">Demo</a><a href="#stack">Skills</a><a href="#contact">Contact</a><span id="quick-navigation"></span><button class="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false">
   <span class="theme-light" aria-hidden="true">Light</span>
   <span class="theme-dark" aria-hidden="true">Dark</span>
 </button></nav>
@@ -37,12 +38,12 @@
     <div class="ascii-backdrop" aria-hidden="true"><pre><span class="ascii-row" style="--delay:0ms">.                                                                  .</span><span class="ascii-row" style="--delay:23ms">                                               .</span><span class="ascii-row" style="--delay:46ms">                           .                                                                  .</span><span class="ascii-row" style="--delay:69ms">       .                                                                  .</span><span class="ascii-row" style="--delay:92ms">                                                      ....,,..</span><span class="ascii-row" style="--delay:115ms">                                                 ...,,,,,,,,,,..</span><span class="ascii-row" style="--delay:138ms">              .                            ..,,:::;;;;;;;;::,,..                 .</span><span class="ascii-row" style="--delay:161ms">                                      ..,,:;;++***###***++;;::,,..</span><span class="ascii-row" style="--delay:184ms">                                     .,:;++*##%%@@@@@%%%#**++;;::,,,,,,,,,,,,,</span><span class="ascii-row" style="--delay:207ms">                     .              .,:;+*#%@@@@%%%%##***+++++++++++;;;;;;;:::,,.       .</span><span class="ascii-row" style="--delay:230ms"> .                                 .,:;+*#######***++;;;;:::;;;++**#%####**++;:,,.</span><span class="ascii-row" style="--delay:253ms">                                  .,:;+****+++;;;::,,,,...,,,::;++*#%%@@@@%#*+;:,.</span><span class="ascii-row" style="--delay:276ms">                                 .,:;+**++;;::,..           .,,:;+**#%%@@@@@%#*+;,..           .</span><span class="ascii-row" style="--delay:299ms">        .                      .,:;+**#*+;:,,.                .,::;+**##%%%%@%#*+;:,,.</span><span class="ascii-row" style="--delay:322ms">                              ,:;++*#%#*+;:,.          .          ,::;;++***##%%#*++;::,,,.</span><span class="ascii-row" style="--delay:345ms">                             .,:;+*##%#*+;,.                         ..,,::;++*#%%##***++;;:</span><span class="ascii-row" style="--delay:368ms">               .             .,:;+**###+;:,.                              ..,:;+#%@@%%%##**+;</span><span class="ascii-row" style="--delay:391ms">                              .,::;++**+;:,.                  .             .,:;*#%@@@@@%%#*+;:</span><span class="ascii-row" style="--delay:414ms">                                ..,::;+;:,,..                                .,:+*#@@@@@%%#*+;:,</span><span class="ascii-row" style="--delay:437ms">                      .             .,:::,,....                              .,:;+#%@@@@%#*+;:,.</span><span class="ascii-row" style="--delay:460ms">  .                                   .,:,,,,.....                   .       .,:;+*#%%@%#*+;:,..</span><span class="ascii-row" style="--delay:483ms">                                      .,:;::::,,,..                         .,:;++*###%%*+;:,,.</span><span class="ascii-row" style="--delay:506ms">                             .        .,:;+++;;:,,.                         ::;++***####*+;:,,.</span><span class="ascii-row" style="--delay:529ms">         .                            .,:;+*#*+;;:,.                        :;++****###%#*+;:,,..</span><span class="ascii-row" style="--delay:552ms">                                     .,:;++*###*+;:,.                     ::;;+++***##%%#**+;;::,,.</span><span class="ascii-row" style="--delay:575ms">                                      .,:;++**##*+;:,.                ..,,,::;;;+++*##%%##***++;;::</span><span class="ascii-row" style="--delay:598ms">                .                      .,::;;;+++**+;::,.............,,,,,,,:::;;;+**#%%####****++;</span><span class="ascii-row" style="--delay:621ms">                                          ..,,,::;;++*+++;;;;;;;;;:::::::,,,,:::;;+*#########***++;</span><span class="ascii-row" style="--delay:644ms">                                                .,,:;+**#########***++;;;::::::;;++***********++;;</span><span class="ascii-row" style="--delay:667ms">                       .                           .,:;+*#%@@@@@@%%%##**++++;+++**+++***+++++;;::</span><span class="ascii-row" style="--delay:690ms">   .                                                 ,:;+**#%%%@@@@%%%%###*********+++++++;;::,.</span><span class="ascii-row" style="--delay:713ms">                                                      .,::;;+++******++++++++********+++;;::,.</span><span class="ascii-row" style="--delay:736ms">                              .                          ...,,,,,,,:::::;;;++++******++;;:,..    .</span><span class="ascii-row" style="--delay:759ms">          .                                                           ..,,::;;++++++++;::,.</span><span class="ascii-row" style="--delay:782ms">                                                         .               ..,,:::;;;:::,</span><span class="ascii-row" style="--delay:805ms">                                     .                                       ..</span><span class="ascii-row" style="--delay:828ms">                 .                                                                  .</span><span class="ascii-row" style="--delay:851ms">                                                                .</span><span class="ascii-row" style="--delay:874ms">                                            .</span><span class="ascii-row" style="--delay:897ms">                        .                                                                  .</span><span class="ascii-row" style="--delay:920ms">    .                                                                  .</span><span class="ascii-row" style="--delay:943ms">                                                   .</span></pre></div>
     <div class="hero-layout">
     <div class="hero-bio">
-    <div class="identity-copy"><img class="profile-portrait" src="https://www.lightreach.io/assets/jc-D1Cs4i-U.png" alt="Juan Carlos Bayocot" width="80" height="80" decoding="async"><h1 id="name">Juan Carlos Bayocot</h1>
+    <div class="identity-copy"><img class="profile-portrait" src="https://www.lightreach.io/assets/jc-D1Cs4i-U.png" alt="Juan Carlos Bayocot" width="80" height="80" decoding="async"><p class="identity-eyebrow">AI product engineer · Metro Manila</p><h1 id="name">Juan Carlos<br>Bayocot<span class="name-period">.</span></h1>
     <div class="hero-experience" id="experience">
       <a class="profile-mark company-logo" href="https://www.lightreach.io/" aria-label="Visit the Lightreach website" data-tooltip="Visit Lightreach"><img src="https://www.lightreach.io/icon.svg" alt="" width="26" height="16"></a>
       <p class="role"><strong>Founding Engineer · Lightreach</strong><span>Dec 2025 – Dec 2026</span></p>
     </div>
-    <p class="intro">AI product engineer in Metro Manila. I build full-stack apps, data pipelines, and AI workflows.</p></div>
+    <p class="intro">I build full-stack apps, data pipelines, and AI workflows. Here’s a small example of how I turn messy inputs into a useful next step.</p></div>
     <div class="profile-links" aria-label="Find me elsewhere">
       <a class="profile-card" href="https://github.com/bayocotjc">
         <span class="profile-mark code-mark" aria-hidden="true">&gt;_</span>
@@ -61,48 +62,11 @@
       </a>
     </div>
     </div>
-    <section class="hero-demo" aria-labelledby="hero-demo-title">
-      <p class="demo-kicker">Interactive demo</p>
-      <h2 id="hero-demo-title">From notes to a next step.</h2>
-      <ol id="hero-signals" class="hero-signals"></ol>
-      <noscript><p>Enable JavaScript to rank the sample notes.</p></noscript>
-      <div class="hero-demo-actions">
-        <button type="button" id="hero-rank" class="button" hidden>Rank these signals</button>
-        <a href="#workflow-lab">Try your own notes ↓</a>
-      </div>
-      <div id="hero-demo-result" class="hero-demo-result" aria-live="polite"></div>
-    </section>
-    </div>
-  </section>
-  <section class="personal-section" id="workflow-lab">
-    <h2>Try the signal workflow</h2>
-    <p>Rank sample notes, then pick a signal to draft a brief.</p>
-    <ol class="lab-stages" aria-label="Pipeline totals">
-      <li><strong id="lab-count-input">0</strong> notes</li>
-      <li><strong id="lab-count-unique">0</strong> unique</li>
-      <li><strong id="lab-count-ranked">0</strong> ranked</li>
-    </ol>
-    <div class="lab" data-workflow-lab>
-      <form class="lab-input">
-        <div class="lab-label"><label for="lab-notes">Notes</label><button class="button" type="button" id="lab-reset">Reset sample</button></div>
-        <textarea id="lab-notes" rows="7" maxlength="2400" required aria-describedby="lab-hint"></textarea>
-        <p class="lab-hint" id="lab-hint">One note per line. Processing stays in your browser.</p>
-        <button class="button lab-primary" type="submit">Rank signals</button>
-      </form>
-      <div class="lab-results">
-        <h3>Ranked signals</h3>
-        <p class="lab-hint" id="lab-status" role="status"></p>
-        <ol id="lab-list" class="lab-list"></ol>
-        <h4 id="lab-brief-title">Draft brief</h4>
-        <pre id="lab-brief" class="lab-brief" aria-labelledby="lab-brief-title" tabindex="0"></pre>
-        <button class="button" type="button" id="lab-ai" hidden>Draft with on-device AI</button>
-        <p class="lab-hint" id="lab-ai-status" role="status"></p>
-      </div>
-      <noscript><p>Enable JavaScript to try the workflow.</p></noscript>
+<div id="hero-demo-root"><section class="hero-demo" aria-labelledby="hero-demo-title"><p class="demo-kicker">Interactive sample</p><h2 id="hero-demo-title">A little signal from the noise.</h2><p>Explore a browser-local example of turning notes into a next step.</p><noscript><p>Enable JavaScript to rank sample notes.</p></noscript><a href="#workflow-lab">Explore the workflow</a></section></div>
     </div>
   </section>
   <section class="personal-section" id="work">
-    <h2>Work at Lightreach</h2>
+    <div class="section-heading"><div><p class="section-eyebrow">Selected contributions · Lightreach</p><h2>Built, tested, shipped.</h2></div><p>My part in the product.</p></div>
     <div class="work-list">
       <article class="case" id="conversation">
         <a class="project-media app-screens" href="https://www.actionairy.com/" aria-label="Visit the official Actionairy website">
@@ -130,6 +94,34 @@
         </div>
       </article>
     </div>
+  </section>
+  <section class="personal-section" id="workflow-lab">
+    <details class="workflow-disclosure"><summary><span><span class="section-eyebrow">Explore the process</span><strong>Inside the signal workflow</strong></span><span class="disclosure-label">Open workspace <span aria-hidden="true">+</span></span></summary><div class="workflow-body">
+    <p>Edit the sample notes, rank the signals, then select one to draft a brief.</p>
+    <ol class="lab-stages" aria-label="Pipeline totals">
+      <li><strong id="lab-count-input">0</strong> notes</li>
+      <li><strong id="lab-count-unique">0</strong> unique</li>
+      <li><strong id="lab-count-ranked">0</strong> ranked</li>
+    </ol>
+    <div class="lab" data-workflow-lab>
+      <form class="lab-input">
+        <div class="lab-label"><label for="lab-notes">Notes</label><button class="button" type="button" id="lab-reset">Reset sample</button></div>
+        <textarea id="lab-notes" rows="7" maxlength="2400" required aria-describedby="lab-hint"></textarea>
+        <p class="lab-hint" id="lab-hint">One note per line. Processing stays in your browser.</p>
+        <button class="button lab-primary" type="submit">Rank signals</button>
+      </form>
+      <div class="lab-results">
+        <h3>Ranked signals</h3>
+        <p class="lab-hint" id="lab-status" role="status"></p>
+        <ol id="lab-list" class="lab-list"></ol>
+        <h4 id="lab-brief-title">Draft brief</h4>
+        <pre id="lab-brief" class="lab-brief" aria-labelledby="lab-brief-title" tabindex="0"></pre>
+        <button class="button" type="button" id="lab-ai" hidden>Draft with on-device AI</button>
+        <p class="lab-hint" id="lab-ai-status" role="status"></p>
+      </div>
+      <noscript><p>Enable JavaScript to try the workflow.</p></noscript>
+    </div>
+</div></details>
   </section>
   <section class="personal-section" id="signal-crawl">
     <h2>Signal/Crawl <span class="section-context">within Actionairy</span></h2>
@@ -263,6 +255,16 @@
     if (!themeChoice) applyTheme(event.matches ? "dark" : "light");
   });
 </script>
-<script src="workflow-lab.js" defer></script>
+<script>
+  function revealWorkflow() {
+    if (location.hash === '#workflow-lab') document.querySelector('.workflow-disclosure').open = true;
+  }
+  addEventListener('hashchange', revealWorkflow);
+  document.querySelectorAll('a[href="#workflow-lab"]').forEach(link => link.addEventListener('click', () => {
+    document.querySelector('.workflow-disclosure').open = true;
+  }));
+  revealWorkflow();
+</script>
+<script type="module" src="assets/ui.js"></script>
 </body>
 </html>
