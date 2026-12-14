@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Juan Carlos Bayocot | Founding Engineer</title>
-<meta name="description" content="Founding Engineer specializing in AI product engineering, full-stack development, backend integrations, data pipelines, and automation.">
+
+<title>Juan Carlos Bayocot | AI Product Engineer</title>
+<meta name="description" content="AI Product Engineer and former Founding Engineer at Lightreach, based in Metro Manila. I build full-stack applications, AI workflows, and reliable integrations.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juan Carlos Bayocot | AI Product Engineer">
+<meta property="og:description" content="AI Product Engineer and former Founding Engineer at Lightreach, based in Metro Manila. I build full-stack applications, AI workflows, and reliable integrations.">
+<meta property="og:image" content="https://www.lightreach.io/assets/jc-D1Cs4i-U.png">
+<meta property="og:image:alt" content="Juan Carlos Bayocot">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.png" type="image/png">
 <script>
   const preferredTheme = matchMedia("(prefers-color-scheme: dark)");
   let themeChoice;
@@ -20,7 +27,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
   <a class="brand" href="#top" aria-label="Juan Carlos Bayocot, home">JC.</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#stack">Stack</a><a href="#elsewhere">Elsewhere</a><button class="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false">
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#stack">Skills</a><a href="#contact">Contact</a><button class="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false">
   <span class="theme-light" aria-hidden="true">Light</span>
   <span class="theme-dark" aria-hidden="true">Dark</span>
 </button></nav>
@@ -33,16 +40,16 @@
       <a class="profile-mark company-logo" href="https://www.lightreach.io/" aria-label="Visit the Lightreach website" data-tooltip="Visit Lightreach"><img src="https://www.lightreach.io/icon.svg" alt="" width="26" height="16"></a>
       <p class="role"><strong>Founding Engineer · Lightreach</strong><span>Dec 2025 – Dec 2026</span></p>
     </div>
-    <p class="intro">At Lightreach, I built and tested AI workflows and worked directly with customers to deliver features and fix production issues.</p></div>
+    <p class="intro">I’m an AI product engineer based in Metro Manila. I build full-stack applications, AI workflows, and integrations that hold up in everyday use.</p></div>
     <div class="profile-links" aria-label="Find me elsewhere">
       <a class="profile-card" href="https://github.com/bayocotjc">
         <span class="profile-mark code-mark" aria-hidden="true">&gt;_</span>
         <span class="profile-text"><strong>GitHub</strong><small>My public code · @bayocotjc</small></span>
         <span class="profile-arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="profile-card" href="https://www.linkedin.com/in/jcbayocot/">
+      <a class="profile-card" href="mailto:bayocotjc@gmail.com">
         <span class="profile-mark note-mark" aria-hidden="true">✉</span>
-        <span class="profile-text"><strong>Get in touch</strong><small>Message me on LinkedIn</small></span>
+        <span class="profile-text"><strong>Get in touch</strong><small>bayocotjc@gmail.com</small></span>
         <span class="profile-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="profile-card" href="cv.html">
@@ -51,6 +58,10 @@
         <span class="profile-arrow" aria-hidden="true">↗</span>
       </a>
     </div>
+  </section>
+  <section class="personal-section" id="about">
+    <h2>About</h2>
+    <p>I earned a BS in Computer Science with a specialization in Intelligent Systems. At Lightreach, I worked directly with founders and client stakeholders to turn ambiguous requests into tested software. I’m bringing that experience to the independent products I want to build.</p>
   </section>
   <section class="personal-section" id="work">
     <h2>Inside my work at Lightreach</h2>
@@ -62,8 +73,13 @@
         </a>
         <div class="copy">
           <h3><a class="project-title" href="https://www.actionairy.com/">Actionairy</a></h3>
-          <p><strong>Ranking research signals.</strong> Repeat signals could crowd out distinct opportunities. I built and tested Python components that deduplicated signals across runs, classified relevance, and ranked opportunities.</p>
-          <p class="evidence-caption">The public screens show the task and engineering workflows I helped integrate and test.</p>
+          <p>Actionairy connects conversations and research to work a product or engineering team can act on.</p>
+          <dl class="case-details">
+            <dt>My role</dt><dd>I contributed onboarding, voice demos, and integrations within the founder-led architecture. I tested handoffs and investigated failures in task persistence, repository routing, and execution.</dd>
+            <dt>Decision and trade-off</dt><dd>I tested what happened after a task was created, including whether it persisted and reached the intended repository. An end-to-end check takes more setup than testing an integration in isolation, but it catches failures across system boundaries.</dd>
+            <dt>Outcome and lesson</dt><dd>The tests surfaced failures across those handoffs. I learned to verify the saved state and destination as well as the immediate response.</dd>
+          </dl>
+          <p class="evidence-caption">Public screenshots show the task and engineering workflows I helped integrate and test.</p>
           <a class="project-source" href="https://www.actionairy.com/">Visit Actionairy ↗</a>
         </div>
       </article>
@@ -73,16 +89,47 @@
         </a>
         <div class="copy">
           <h3><a class="project-title" href="https://setmaker.co/">Setmaker</a></h3>
-          <p><strong>Reviewing visitor feedback.</strong> The client needed admins to see responses by set. I worked on the feedback workflow and verified with the client that admins could open a set’s responses.</p>
-          <p class="evidence-caption">The cover shows an example from the official Setmaker demo.</p>
+          <p>Setmaker lets creators build and embed interactive content. Clients needed more control over how visitors accessed clips and how staff reviewed responses.</p>
+          <dl class="case-details">
+            <dt>My role</dt><dd>I delivered client requests and production fixes across per-clip QR workflows, onboarding, customization, questions and feedback, reporting, and release testing.</dd>
+            <dt>Decision and trade-off</dt><dd>Per-clip access gives creators a more specific entry point than a link to the whole set. It also adds a path to check alongside the normal visitor flow.</dd>
+            <dt>Outcome and lesson</dt><dd>I verified with the client that an admin could open a set and see its responses. Working through the workflow together showed why a ticket is best checked from the user’s actual entry point.</dd>
+          </dl>
+          <p class="evidence-caption">The image is from Setmaker’s official public demo.</p>
           <a class="project-source" href="https://setmaker.co/">Visit Setmaker ↗</a>
         </div>
       </article>
     </div>
   </section>
+  <section class="personal-section" id="signal-crawl">
+    <h2>Signal/Crawl <span class="section-context">within Actionairy</span></h2>
+    <article class="case pipeline-case">
+      <div class="copy">
+        <p>Market research had to surface distinct, relevant opportunities even when sources returned duplicate or inconsistent evidence.</p>
+        <ol class="pipeline pipeline-flow" aria-label="Signal and Crawl pipeline stages"><li>Collect evidence</li><li>Normalize</li><li>Deduplicate</li><li>Classify</li><li>Rank</li></ol>
+        <dl class="case-details">
+          <dt>My role and stack</dt><dd>I contributed to the Python pipeline integrating SerpAPI and Firecrawl, with API and CLI workflows and automated tests.</dd>
+          <dt>Decision and trade-off</dt><dd>I normalized records and kept deduplication state across runs so repeated evidence could be filtered before scoring. Persistent state adds bookkeeping and makes it possible to handle repeats across runs.</dd>
+          <dt>Outcome and lesson</dt><dd>The pipeline classifies evidence by relevance and ranks opportunities. I learned to test how repeated inputs move through the pipeline before evaluating the ranking.</dd>
+        </dl>
+      </div>
+    </article>
+  </section>
   <section class="personal-section" id="stack">
-    <h2>Stack</h2>
-    <ul class="pipeline"><li>Python</li><li>FastAPI</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>PostgreSQL</li><li>Docker</li></ul>
+    <h2>Skills</h2>
+    <ul class="pipeline"><li>Python</li><li>FastAPI</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>JavaScript</li><li>NestJS</li><li>PostgreSQL</li><li>SQL</li><li>REST / GraphQL</li><li>GitHub Actions</li><li>Docker</li><li>Claude Code</li><li>OpenAI Codex</li></ul>
+  </section>
+  <section class="personal-section" id="principles">
+    <h2>Engineering principles</h2>
+    <ul class="principles">
+      <li><strong>Start with the user’s workflow.</strong> Test with the same entry point, permissions, and handoffs they rely on.</li>
+      <li><strong>Give AI workflows testable boundaries.</strong> Keep evidence, ranking, task creation, and execution traceable.</li>
+      <li><strong>Test repeated runs.</strong> Check how integrations behave when the same input arrives again or a step fails halfway through.</li>
+    </ul>
+  </section>
+  <section class="personal-section" id="independent">
+    <h2>Independent experiments and writing</h2>
+    <p>I’m exploring small AI tools for research and product workflows. I’ll share experiments and engineering notes here as they’re ready.</p>
   </section>
   <section class="personal-section" id="github">
     <h2>GitHub activity</h2>
@@ -117,7 +164,7 @@
       <div>
         <h2>Say hi</h2>
         <p>Working on an AI product or looking for an engineer to help ship it?</p>
-        <a href="https://www.linkedin.com/in/jcbayocot/">Send me a note on LinkedIn ↗</a>
+        <div class="links"><a href="mailto:bayocotjc@gmail.com">bayocotjc@gmail.com</a><a href="https://www.linkedin.com/in/jcbayocot/">LinkedIn ↗</a></div>
       </div>
       <div class="stamp" aria-hidden="true"><pre> .---.
  | &gt;_|

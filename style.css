@@ -347,3 +347,12 @@ nav a:is(:hover, :focus-visible),
 .personal-section { scroll-margin-block-start: 14px; }
 .project-title { text-decoration: none; }
 .project-title:is(:hover, :focus-visible) { text-decoration: underline; }
+.case-details { margin: 14px 0 0; }
+.case-details dt { font-weight: 650; font-size: .86rem; margin-top: 12px; }
+.case-details dd { margin: 3px 0 0; color: var(--muted); font-size: .91rem; line-height: 1.6; }
+.section-context { display: inline-block; margin-inline-start: .35em; color: var(--muted); font: .78rem var(--mono); }
+.pipeline-flow { margin-top: 13px; }
+.principles { margin: 0; padding-left: 1.1em; }
+.principles li + li { margin-top: 7px; }
+.profile-text small { overflow-wrap: anywhere; }
+nav { row-gap: 5px; }
