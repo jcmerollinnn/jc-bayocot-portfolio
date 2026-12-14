@@ -27,7 +27,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
   <a class="brand" href="#top" aria-label="Juan Carlos Bayocot, home">JC.</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#stack">Skills</a><a href="#contact">Contact</a><button class="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false">
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#workflow-lab">Demo</a><a href="#stack">Skills</a><a href="#contact">Contact</a><button class="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false">
   <span class="theme-light" aria-hidden="true">Light</span>
   <span class="theme-dark" aria-hidden="true">Dark</span>
 </button></nav>
@@ -118,6 +118,28 @@
   <section class="personal-section" id="stack">
     <h2>Skills</h2>
     <ul class="pipeline"><li>Python</li><li>FastAPI</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>JavaScript</li><li>NestJS</li><li>PostgreSQL</li><li>SQL</li><li>REST / GraphQL</li><li>GitHub Actions</li><li>Docker</li><li>Claude Code</li><li>OpenAI Codex</li></ul>
+  </section>
+  <section class="personal-section" id="workflow-lab">
+    <h2>From signal to engineering brief</h2>
+    <p>Try a browser demo of the workflow I worked on at Lightreach. Start with synthetic notes or add your own, then see which signals the rules prioritize and why.</p>
+    <div class="lab" data-workflow-lab>
+      <form class="lab-input">
+        <div class="lab-label"><label for="lab-notes">Research and support notes</label><button class="button" type="button" id="lab-reset">Reset sample</button></div>
+        <textarea id="lab-notes" rows="7" maxlength="2400" required aria-describedby="lab-hint"></textarea>
+        <p class="lab-hint" id="lab-hint">One note per line. Notes are processed in your browser.</p>
+        <button class="button lab-primary" type="submit">Rank signals</button>
+      </form>
+      <div class="lab-results">
+        <h3>Ranked signals</h3>
+        <p class="lab-hint" id="lab-status" role="status"></p>
+        <ol id="lab-list" class="lab-list"></ol>
+        <label class="lab-label" for="lab-brief">Draft engineering brief</label>
+        <pre id="lab-brief" class="lab-brief" tabindex="0"></pre>
+        <button class="button" type="button" id="lab-ai" hidden>Draft with on-device AI</button>
+        <p class="lab-hint" id="lab-ai-status" role="status"></p>
+      </div>
+      <noscript><p>The case studies above describe the workflow. Enable JavaScript to try it here.</p></noscript>
+    </div>
   </section>
   <section class="personal-section" id="principles">
     <h2>Engineering principles</h2>
@@ -237,5 +259,6 @@
     if (!themeChoice) applyTheme(event.matches ? "dark" : "light");
   });
 </script>
+<script src="workflow-lab.js" defer></script>
 </body>
 </html>
