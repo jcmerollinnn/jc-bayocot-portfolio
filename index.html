@@ -68,7 +68,32 @@
           <canvas aria-hidden="true"></canvas>
         </div>
         <figcaption>
-          <a href="#signal-crawl">Follow the signal</a>
+          <a class="signal-story-link" href="#signal-crawl" aria-label="Follow the signal">
+            <span>Follow the</span>
+            <svg class="signal-lettering" viewBox="0 0 106 45" width="74" height="31" aria-hidden="true" focusable="false">
+              <defs>
+                <g id="signal-lettering-strokes" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path id="signal-stroke-s" pathLength="1" d="M21 17C20 14 16 14 13 16C8 19 10 22 15 23C21 25 18 30 13 31C8 33 4 31 4 28C5 26 8 27 9 29C14 35 22 28 27 21"/>
+                  <path id="signal-stroke-i" pathLength="1" d="M30 16C27 21 24 28 28 30C32 32 37 26 39 22"/>
+                  <path id="signal-stroke-g" pathLength="1" d="M52 17C46 12 39 18 37 25C35 32 43 32 48 26L53 16C51 23 48 37 42 41C37 44 33 41 35 37C38 32 51 34 58 21"/>
+                  <path id="signal-stroke-n" pathLength="1" d="M59 17L55 31C58 25 62 18 66 17C71 15 72 19 70 24C67 32 72 32 78 24"/>
+                  <path id="signal-stroke-a" pathLength="1" d="M89 17C84 13 78 18 76 25C74 31 81 33 86 27L90 16C88 22 85 28 88 30C92 33 98 24 100 18"/>
+                  <path id="signal-stroke-l" pathLength="1" d="M94 26C99 20 105 8 102 4C98 0 94 13 93 21C91 31 95 34 103 28"/>
+                  <path id="signal-stroke-dot" pathLength="1" d="M31 11L32 10"/>
+                </g>
+              </defs>
+              <use class="signal-pencil-guide" href="#signal-lettering-strokes"/>
+              <g class="signal-ink" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#signal-stroke-s"/>
+                <use href="#signal-stroke-i"/>
+                <use href="#signal-stroke-g"/>
+                <use href="#signal-stroke-n"/>
+                <use href="#signal-stroke-a"/>
+                <use href="#signal-stroke-l"/>
+                <use href="#signal-stroke-dot"/>
+              </g>
+            </svg>
+          </a>
           <span class="signal-steps">Collect · Deduplicate · Rank</span>
           <button type="button" class="signal-toggle" hidden>Pause motion</button>
         </figcaption>
