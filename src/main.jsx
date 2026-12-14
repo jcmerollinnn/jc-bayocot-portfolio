@@ -5,6 +5,7 @@ import { Button } from './components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from './components/ui/dialog';
 import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from './components/ui/command';
 import { RoamingPet } from './roaming-pet';
+import './signal-lettering';
 
 const destinations = [
   { label: 'Selected work', href: '#work', Icon: Code2, keywords: 'actionairy setmaker projects' },

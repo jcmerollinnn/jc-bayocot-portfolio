@@ -715,8 +715,10 @@ kbd { font: .6875rem/1.5 var(--mono); border: 1px solid var(--border); border-ra
 .signal-lettering { display: block; color: var(--accent); }
 .signal-pencil-guide { opacity: 0; }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .signal-pencil-guide { animation: signal-guide .25s linear .95s both; }
-  .signal-ink use { stroke-dasharray: 1 1; animation: signal-write .18s linear both; }
+  [data-lettering="waiting"] .signal-pencil-guide { opacity: .2; }
+  [data-lettering="waiting"] .signal-ink { opacity: 0; }
+  [data-lettering="writing"] .signal-pencil-guide { animation: signal-guide .25s linear .95s both; }
+  [data-lettering="writing"] .signal-ink use { stroke-dasharray: 1 1; animation: signal-write .18s linear both; }
   .signal-ink use:nth-child(1) { animation-delay: .14s; }
   .signal-ink use:nth-child(2) { animation-delay: .28s; animation-duration: .11s; }
   .signal-ink use:nth-child(3) { animation-delay: .37s; animation-duration: .26s; }
@@ -744,7 +746,12 @@ kbd { font: .6875rem/1.5 var(--mono); border: 1px solid var(--border); border-ra
 }
 
 .signal-figure { display: flex; flex-direction: column; }
-.signal-figure figcaption { order: -1; border-top: 0; border-bottom: 1px solid var(--border); padding: 0 0 8px; }
+@media (min-width: 901px) {
+  .signal-figure figcaption > * { position: relative; z-index: 3; }
+}
+@media (max-width: 900px) {
+  .signal-figure figcaption { order: -1; border-top: 0; border-bottom: 1px solid var(--border); padding: 0 0 8px; }
+}
 .signal-stage { background: transparent; }
 .signal-stage::before {
   content: "";
