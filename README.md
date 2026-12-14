@@ -8,7 +8,9 @@ Run `npm ci`, then `npm run build` from this directory after editing `src/`. Tai
 
 Button, Card, Badge, Dialog, and Command are shadcn/ui source components. See THIRD_PARTY_NOTICES.md for provenance and licensing. The shared palette, keyboard focus behavior, reduced-motion support, and responsive layouts are customized for this portfolio.
 
-The homepage leads with the bio, selected engineering contributions, and a concise Signal/Crawl summary. Public product visuals are labeled as context. Quick navigation is available through Explore or Ctrl/Cmd+K, with arrow-key selection, Enter, and Escape support. The robot pet waves on click, tap, or keyboard activation and respects reduced-motion preferences; it does not use a chat service or send visitor input.
+The homepage leads with the bio, selected engineering contributions, and a concise Signal/Crawl summary. Public product visuals are labeled as context. Quick navigation is available through Explore or Ctrl/Cmd+K, with arrow-key selection, Enter, and Escape support. An original pixel robot walks along the viewport's bottom edge, reacts to click/tap or keyboard activation, and can be paused or hidden. It starts stationary for reduced-motion preferences. This decorative companion uses no chat service and sends no visitor input.
+
+Public logo sources: Actionairy uses https://www.actionairy.com/favicon.svg and Setmaker uses https://setmaker.co/img/icon-logo.png. Local copies preserve their original colors. Signal/Crawl uses a pipeline icon because it is a contribution within Actionairy. Actionairy store links match the links on https://www.lightreach.io/: App Store app ID 6748028096 and Google Play package com.actionairy.app.
 
 The editorial layout uses warm surfaces, a serif surname accent, a static contribution index, and project rows that stack on mobile. Persistent navigation shows the current section and reading progress. Anchor destinations include an offset for the header. Skills are grouped by application, data/API, and delivery work.
 

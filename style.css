@@ -542,29 +542,8 @@ kbd { font: .6875rem/1.5 var(--mono); border: 1px solid var(--border); border-ra
 .personal .identity { padding-bottom: 36px; }
 .personal .copy .evidence-caption { font: .75rem/1.6 var(--mono); color: var(--muted); margin-top: 18px; }
 .personal #signal-crawl { margin-top: 30px; padding-top: 0; }
-#robot-pet-root { flex: none; }
-.robot-companion { display: flex; align-items: center; gap: 8px; }
-.postcard .robot-message { max-width: 16ch; margin: 0; color: var(--muted); font: .75rem/1.6 var(--mono); }
-.robot-pet { display: block; border: 0; padding: 0; background: transparent; color: var(--accent); cursor: pointer; border-radius: 20px; touch-action: manipulation; }
-.robot-pet svg { display: block; }
-.robot-shell { fill: var(--card); }
-.robot-screen { fill: var(--primary); }
-.robot-eyes, .robot-smile { stroke: var(--primary-foreground); }
-.robot-antenna { fill: var(--accent); }
-.robot-shadow { fill: var(--border); }
-.robot-wave { transform-origin: 96px 93px; }
-.robot-pet:hover .robot-antenna { fill: var(--foreground); }
-.robot-fallback { font: 1.1rem var(--mono); color: var(--accent); }
-@media (prefers-reduced-motion: no-preference) {
-  .is-waving .robot-wave { animation: robot-wave .35s ease-in-out 4 alternate; }
-  .is-waving .robot-character { animation: robot-hop .6s ease-in-out 2; }
-}
-@keyframes robot-wave { to { transform: rotate(-24deg); } }
-@keyframes robot-hop { 50% { transform: translateY(-4px); } }
 @media (max-width: 620px) {
   .personal .postcard { align-items: start; flex-direction: column; gap: 24px; }
-  #robot-pet-root { align-self: flex-end; }
-  .robot-pet svg { width: 116px; height: 116px; }
   .personal .hero-bio h1 { max-width: 12ch; }
 }
 
@@ -646,7 +625,6 @@ kbd { font: .6875rem/1.5 var(--mono); border: 1px solid var(--border); border-ra
 .skills-groups h3 { font-size: .9375rem; letter-spacing: -.01em; margin-bottom: 14px; font-weight: 600; }
 .personal .postcard h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 500; }
 .personal .postcard { align-items: center; }
-.personal .robot-message { font-family: "Instrument Sans", Arial, sans-serif; }
 .personal footer { background: var(--background); }
 .personal .site-header { position: sticky; top: 0; z-index: 20; display: block; width: 100%; padding: 0; background: color-mix(in srgb, var(--background) 94%, transparent); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
 .site-header > .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; padding-block: 14px; }
@@ -686,3 +664,22 @@ kbd { font: .6875rem/1.5 var(--mono); border: 1px solid var(--border); border-ra
   .personal .site-header .nav-cv { min-height: 34px; padding-inline: 12px; }
 }
 @media(max-width:380px) { .personal .brand small { display: none; } }
+
+.contribution-icon { width: 30px; padding-top: 0; }
+.contribution-logo img { display: block; width: 28px; height: 28px; object-fit: contain; border-radius: 6px; }
+.pipeline-icon { display: grid; place-items: center; height: 28px; }
+.project-links { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.personal { padding-bottom: 72px; }
+.pet-lane { position: fixed; inset: auto 0 4px; height: 58px; z-index: 30; pointer-events: none; }
+.roaming-pet { position: absolute; left: 0; bottom: 0; width: 64px; height: 58px; pointer-events: auto; will-change: transform; }
+.pet-character { display: block; width: 64px; height: 58px; padding: 0 8px; cursor: pointer; border: 0; border-radius: 8px; background: transparent; touch-action: manipulation; }
+.pet-character canvas { display: block; width: 48px; height: 56px; image-rendering: pixelated; }
+.pet-message { position: absolute; bottom: calc(100% + 6px); left: 0; width: max-content; max-width: 150px; border-radius: 8px; background: var(--card); color: var(--foreground); box-shadow: 0 3px 12px #0001; font: .75rem/1.5 var(--mono); }
+.pet-message:not(:empty) { padding: 6px 9px; border: 1px solid var(--border); }
+.pet-controls { position: absolute; left: 62px; bottom: 8px; display: flex; gap: 3px; opacity: 0; }
+.roaming-pet:is(:hover,:focus-within) .pet-controls { opacity: 1; }
+.pet-controls button { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--border); background: var(--card); color: var(--muted); border-radius: 6px; padding: 0; cursor: pointer; }
+.pet-controls svg { width: 13px; height: 13px; }
+.pet-return { position: fixed; bottom: 12px; left: 16px; z-index: 30; padding: 7px 12px; border: 1px solid var(--border); border-radius: 100px; background: var(--card); color: var(--muted); font: .75rem/1.5 "Instrument Sans", Arial, sans-serif; cursor: pointer; }
+@media (pointer: coarse) { .pet-controls { opacity: 1; } .pet-controls button { width: 34px; height: 34px; } }
+@media print { .pet-lane, .pet-return { display: none; } }

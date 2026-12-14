@@ -4,6 +4,7 @@ import { Search, Code2, Camera, FileText, Mail, Layers } from 'lucide-react';
 import { Button } from './components/ui/button';
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogTrigger } from './components/ui/dialog';
 import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from './components/ui/command';
+import { RoamingPet } from './roaming-pet';
 
 const destinations = [
   { label: 'Selected work', href: '#work', Icon: Code2, keywords: 'actionairy setmaker projects' },
@@ -79,37 +80,5 @@ function QuickNavigation() {
   </Dialog>;
 }
 
-function RobotPet() {
-  const [waving, setWaving] = useState(false);
-  const timer = useRef();
-  useEffect(() => () => clearTimeout(timer.current), []);
-  const greet = () => {
-    clearTimeout(timer.current);
-    setWaving(true);
-    timer.current = setTimeout(() => setWaving(false), 1800);
-  };
-  return <div className={`robot-companion ${waving ? 'is-waving' : ''}`}>
-    <p className="robot-message" role="status" aria-live="polite">{waving ? 'Thanks for stopping by.' : 'A little wave before you go?'}</p>
-    <button type="button" className="robot-pet" aria-label="Say hi to the robot pet" onClick={greet}>
-      <svg viewBox="0 0 144 142" width="144" height="142" fill="none" aria-hidden="true">
-        <ellipse className="robot-shadow" cx="72" cy="130" rx="39" ry="5"/>
-        <g className="robot-character">
-          <path d="M72 25V14" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
-          <circle cx="72" cy="10" r="5" className="robot-antenna"/>
-          <rect x="29" y="28" width="86" height="57" rx="19" className="robot-shell" stroke="currentColor" strokeWidth="2"/>
-          <rect x="39" y="39" width="66" height="34" rx="11" className="robot-screen"/>
-          <g className="robot-eyes" strokeWidth="4" strokeLinecap="round"><path d={waving ? 'M51 55L56 50L61 55' : 'M55 51V58'}/><path d={waving ? 'M82 55L87 50L92 55' : 'M87 51V58'}/></g>
-          <path d="M67 62Q72 66 77 62" className="robot-smile" strokeWidth="2" strokeLinecap="round"/>
-          <path d="M48 87H96V106Q96 116 86 116H58Q48 116 48 106Z" className="robot-shell" stroke="currentColor" strokeWidth="2"/>
-          <path d="M62 97L67 101L62 105M74 105H82" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d="M48 93L34 101" stroke="currentColor" strokeWidth="7" strokeLinecap="round"/>
-          <g className="robot-wave"><path d="M96 93L112 99L119 83" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/><circle cx="120" cy="79" r="5" className="robot-antenna"/></g>
-          <path d="M59 117V125H49M85 117V125H95" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
-        </g>
-      </svg>
-    </button>
-  </div>;
-}
-
 createRoot(document.getElementById('quick-navigation')).render(<QuickNavigation/>);
-createRoot(document.getElementById('robot-pet-root')).render(<RobotPet/>);
+createRoot(document.getElementById('roaming-pet-root')).render(<RoamingPet/>);
