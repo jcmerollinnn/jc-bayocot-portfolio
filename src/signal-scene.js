@@ -6,6 +6,8 @@ import { createSpring } from './motion-spring';
 const stage = document.querySelector('.signal-stage');
 const toggle = stage.closest('figure').querySelector('.signal-toggle');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const desktop = matchMedia('(min-width: 901px)');
+const landing = document.querySelector('.signal-landing');
 
 function mount() {
   const canvas = stage.querySelector('canvas');
@@ -71,15 +73,45 @@ function mount() {
   let visible = true;
   let paused = reducedMotion.matches;
   let contextLost = false;
+  let scrollFrame = 0;
+
+  function handoff() {
+    if (paused || !desktop.matches) {
+      canvas.style.transform = '';
+      canvas.style.opacity = '';
+      landing.style.opacity = '';
+      return 0;
+    }
+    const source = stage.getBoundingClientRect();
+    const destination = landing.getBoundingClientRect();
+    const start = 40;
+    const end = Math.max(start + 180, destination.top + scrollY - innerHeight * .36);
+    const raw = (scrollY - start) / (end - start);
+    const fraction = THREE.MathUtils.clamp(raw, 0, 1);
+    const progress = fraction * fraction * (3 - 2 * fraction);
+    const x = destination.left + destination.width / 2 - (source.left + source.width / 2);
+    const y = destination.top + destination.height / 2 - (source.top + source.height / 2);
+    canvas.style.transform = `translate3d(${x * progress}px, ${y * progress}px, 0) scale(${1 - .54 * progress})`;
+    const arrival = THREE.MathUtils.smoothstep(progress, .88, 1);
+    canvas.style.opacity = 1 - arrival;
+    landing.style.opacity = arrival;
+    return progress;
+  }
 
   function paint(delta = 0) {
-    field.rotation.y = tilt.step(paused ? 0 : target, delta);
+    const progress = handoff();
+    field.rotation.y = tilt.step(paused ? 0 : target, delta) * (1 - progress);
+    field.position.x = -core.position.x * progress;
+    const separation = 1 - THREE.MathUtils.smoothstep(progress, .18, .84);
+    lineMaterial.opacity = (document.documentElement.dataset.theme === 'dark' ? .48 : .44) * separation;
+    jade.transparent = true;
+    jade.opacity = separation;
     core.rotation.set(time * .55, time * .85, .25);
     motes.forEach((mesh, i) => {
       const phase = (time * (.11 + (i % 3) * .018) + i * .381966) % 1;
       const p = routes[i % routes.length].getPoint(phase);
       mesh.position.copy(p);
-      const fade = Math.min(1, phase * 12, (1 - phase) * 14);
+      const fade = Math.min(1, phase * 12, (1 - phase) * 14) * separation;
       mesh.scale.set(1.8 * fade, fade, fade);
     });
     renderer.render(scene, camera);
@@ -96,8 +128,9 @@ function mount() {
   function sync() {
     cancelAnimationFrame(frame);
     last = null;
-    if (!contextLost && !paused && visible && !document.hidden) frame = requestAnimationFrame(tick);
+    if (!contextLost && !paused && desktop.matches && visible && !document.hidden) frame = requestAnimationFrame(tick);
     toggle.textContent = paused ? 'Play motion' : 'Pause motion';
+    if (!contextLost) paint();
   }
 
   new ResizeObserver(([entry]) => {
@@ -113,7 +146,7 @@ function mount() {
     camera.updateProjectionMatrix();
     paint();
     stage.classList.add('is-rendered');
-    toggle.hidden = false;
+    toggle.hidden = !desktop.matches;
   }).observe(stage);
 
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(stage);
@@ -124,6 +157,14 @@ function mount() {
     paint();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   reducedMotion.addEventListener('change', event => { paused = event.matches; sync(); });
+  desktop.addEventListener('change', () => { toggle.hidden = contextLost || !desktop.matches; sync(); });
+  addEventListener('scroll', () => {
+    if (contextLost || paused || !desktop.matches || scrollFrame || (visible && !document.hidden)) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      paint();
+    });
+  }, { passive: true });
   stage.addEventListener('pointermove', event => {
     if (event.pointerType === 'mouse') target = (event.offsetX / stage.clientWidth - .5) * .34;
   });
@@ -134,6 +175,7 @@ function mount() {
     sync();
     stage.classList.remove('is-rendered');
     toggle.hidden = true;
+    landing.style.opacity = '';
   });
   sync();
 }

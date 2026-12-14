@@ -725,3 +725,59 @@ kbd { font: .6875rem/1.5 var(--mono); border: 1px solid var(--border); border-ra
   .signal-stage { height: clamp(185px, 57vw, 258px); }
   .personal #work .contribution-index { grid-template-columns: 1fr; }
 }
+
+.signal-figure { display: flex; flex-direction: column; }
+.signal-figure figcaption { order: -1; border-top: 0; border-bottom: 1px solid var(--border); padding: 0 0 8px; }
+.signal-stage.is-rendered { overflow: visible; }
+.signal-stage canvas { z-index: 2; }
+.personal #work { padding-top: clamp(36px, 6vw, 82px); }
+.personal #signal-crawl.signal-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(36px, 5vw, 72px);
+  padding: 0 0 clamp(44px, 6vw, 80px);
+}
+.personal #signal-crawl .signal-story h2 {
+  margin: .55rem 0 1rem;
+  max-width: 21ch;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+.signal-story > p:not(.section-eyebrow) { max-width: 51ch; line-height: 1.65; }
+.signal-evidence { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.signal-evidence li {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  align-items: baseline;
+  position: relative;
+  gap: 10px;
+  padding: 17px 30px 17px 0;
+  border-bottom: 1px solid var(--border);
+}
+.signal-evidence strong { color: var(--foreground); font-size: .9rem; }
+.signal-evidence li > span:not(.signal-landing) { font-size: .875rem; }
+.signal-landing {
+  position: absolute;
+  top: calc(50% - 7px);
+  right: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #aa6624;
+  box-shadow: 0 0 0 4px #aa662426;
+}
+[data-theme="dark"] .signal-landing { background: #f0c67e; box-shadow: 0 0 0 4px #f0c67e30; }
+.chapter-heading { border-top: 1px solid var(--border); padding-top: 22px; }
+.personal .work-list .project-title { display: inline-flex; align-items: center; gap: 10px; }
+.project-title img { object-fit: contain; border-radius: 5px; }
+.personal .work-list .project-media { height: clamp(168px, 20vw, 235px); }
+@media (max-width: 900px) {
+  .signal-stage canvas { z-index: auto; }
+  .signal-toggle { display: none; }
+}
+@media (max-width: 720px) {
+  .personal #signal-crawl.signal-chapter { grid-template-columns: 1fr; gap: 22px; }
+  .signal-evidence li { padding-block: 12px; }
+}
