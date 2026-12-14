@@ -4,6 +4,7 @@ import { createSpring } from './motion-spring';
 
 const WALK_SPEED = 30;
 const GREETING_DURATION = 2200;
+const mobileDock = matchMedia('(max-width: 720px)');
 
 export function RoamingPet() {
   const [visible, setVisible] = useState(true);
@@ -37,7 +38,7 @@ export function RoamingPet() {
       const delta = previous === undefined ? 0 : Math.min((now - previous) / 1000, .05);
       previous = now;
       const max = Math.max(12, innerWidth - 166);
-      const walking = !paused && !state.hover && now > state.reactionUntil;
+      const walking = !mobileDock.matches && !paused && !state.hover && now > state.reactionUntil;
       if (walking) {
         const speed = stride.step(state.direction * WALK_SPEED, delta);
         elapsed += delta * Math.abs(speed) / WALK_SPEED;
@@ -101,14 +102,14 @@ export function RoamingPet() {
     <div ref={pet} className="roaming-pet" onPointerEnter={event => { if (event.pointerType === 'mouse') motion.current.hover = true; }} onPointerLeave={() => { motion.current.hover = false; }} onFocusCapture={event => { if (event.target.matches(':focus-visible')) motion.current.hover = true; }} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) motion.current.hover = false; }}>
       <div className="pet-message" role="status" aria-live="polite">{message}</div>
       <button className="pet-character" aria-label="Say hi to the roaming robot" onClick={() => greet()} onDoubleClick={() => greet('Beep boop!')} onKeyDown={event => {
-        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        if (!mobileDock.matches && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
           event.preventDefault();
           motion.current.direction = event.key === 'ArrowRight' ? 1 : -1;
           motion.current.x += motion.current.direction * 24;
         }
       }}><canvas ref={canvas} width="24" height="28" aria-hidden="true"/></button>
       <div className="pet-controls">
-        <button aria-label={paused ? 'Resume companion movement' : 'Pause companion movement'} onClick={() => setPaused(value => !value)}>{paused ? <Play aria-hidden="true"/> : <Pause aria-hidden="true"/>}</button>
+        <button className="pet-motion-toggle" aria-label={paused ? 'Resume companion movement' : 'Pause companion movement'} onClick={() => setPaused(value => !value)}>{paused ? <Play aria-hidden="true"/> : <Pause aria-hidden="true"/>}</button>
         <button aria-label="Hide companion" onClick={() => setVisible(false)}><X aria-hidden="true"/></button>
       </div>
     </div>

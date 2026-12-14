@@ -18,6 +18,7 @@ function mount() {
   const camera = new THREE.OrthographicCamera(-4, 4, 1.8, -1.8, .1, 40);
   camera.position.set(0, 3.5, 8);
   camera.lookAt(0, 0, 0);
+  camera.updateMatrixWorld();
   const field = new THREE.Group();
   scene.add(field);
   scene.add(new THREE.HemisphereLight(0xe5f6dc, 0x346850, 2));
@@ -74,13 +75,15 @@ function mount() {
   let paused = reducedMotion.matches;
   let contextLost = false;
   let scrollFrame = 0;
+  const coreProjection = new THREE.Vector3();
 
   function handoff() {
     if (paused || !desktop.matches) {
       canvas.style.transform = '';
       canvas.style.opacity = '';
       landing.style.opacity = '';
-      return 0;
+      stage.style.removeProperty('--signal-halo-opacity');
+      return { progress: 0 };
     }
     const source = stage.getBoundingClientRect();
     const destination = landing.getBoundingClientRect();
@@ -91,18 +94,29 @@ function mount() {
     const progress = fraction * fraction * (3 - 2 * fraction);
     const x = destination.left + destination.width / 2 - (source.left + source.width / 2);
     const y = destination.top + destination.height / 2 - (source.top + source.height / 2);
-    canvas.style.transform = `translate3d(${x * progress}px, ${y * progress}px, 0) scale(${1 - .54 * progress})`;
-    const arrival = THREE.MathUtils.smoothstep(progress, .88, 1);
-    canvas.style.opacity = 1 - arrival;
-    landing.style.opacity = arrival;
-    return progress;
+    return { progress, source, destination, x, y };
   }
 
   function paint(delta = 0) {
-    const progress = handoff();
+    const { progress, source, destination, x, y } = handoff();
     field.rotation.y = tilt.step(paused ? 0 : target, delta) * (1 - progress);
     field.position.x = -core.position.x * progress;
-    const separation = 1 - THREE.MathUtils.smoothstep(progress, .18, .84);
+    const separation = 1 - THREE.MathUtils.smoothstep(progress, .12, .72);
+    if (source && source.width && source.height) {
+      // Align the projected orb with the marker before their opacities crossfade.
+      const travel = THREE.MathUtils.smoothstep(progress, 0, .82);
+      const arrival = THREE.MathUtils.smoothstep(progress, .84, 1);
+      const orbWidth = .6 * source.width / (camera.right - camera.left);
+      const restingScale = Math.min(1, destination.width / orbWidth);
+      const scale = THREE.MathUtils.lerp(1, restingScale, travel);
+      core.getWorldPosition(coreProjection).project(camera);
+      const translateX = (x - coreProjection.x * source.width / 2 * scale) * travel;
+      const translateY = (y + coreProjection.y * source.height / 2 * scale) * travel;
+      canvas.style.transform = `translate3d(${translateX}px, ${translateY}px, 0) scale(${scale})`;
+      canvas.style.opacity = 1 - arrival;
+      landing.style.opacity = arrival;
+      stage.style.setProperty('--signal-halo-opacity', 1 - THREE.MathUtils.smoothstep(progress, .04, .27));
+    }
     lineMaterial.opacity = (document.documentElement.dataset.theme === 'dark' ? .48 : .44) * separation;
     jade.transparent = true;
     jade.opacity = separation;
@@ -176,6 +190,7 @@ function mount() {
     stage.classList.remove('is-rendered');
     toggle.hidden = true;
     landing.style.opacity = '';
+    stage.style.removeProperty('--signal-halo-opacity');
   });
   sync();
 }

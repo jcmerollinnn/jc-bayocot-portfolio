@@ -20,7 +20,10 @@ function QuickNavigation() {
   const pendingDestination = useRef(null);
   useEffect(() => {
     const links = [...document.querySelectorAll('.site-header nav a[href^="#"]')];
-    const sections = links.map(link => ({ link, section: document.querySelector(link.hash) })).filter(item => item.section);
+    const sections = links.map(link => ({
+      link,
+      section: document.querySelector(link.hash === '#work' ? '#signal-title' : link.hash),
+    })).filter(item => item.section);
     const progress = document.querySelector('.reading-progress span');
     let frame;
     const update = () => {
@@ -29,7 +32,9 @@ function QuickNavigation() {
       const atBottom = distance > 0 && scrollY >= distance - 4;
       const current = atBottom
         ? sections.find(item => item.link.hash === '#contact')
-        : sections.filter(item => item.section.getBoundingClientRect().top <= 150).sort((a, b) => a.section.getBoundingClientRect().top - b.section.getBoundingClientRect().top).at(-1);
+        : sections.map(item => ({ ...item, top: item.section.getBoundingClientRect().top }))
+          .filter(item => item.top <= (item.link.hash === '#work' ? Math.max(150, innerHeight * .36) : 150))
+          .sort((a, b) => a.top - b.top).at(-1);
       links.forEach(link => {
         if (link === current?.link) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
