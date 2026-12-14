@@ -4,7 +4,7 @@ import { createSpring } from './motion-spring';
 // Adapts the depth, streak, and opacity treatment of ThreeUI's Particle Network.
 // See THIRD_PARTY_NOTICES.md for attribution. The pipeline geometry is original.
 const stage = document.querySelector('.signal-stage');
-const toggle = stage.querySelector('button');
+const toggle = stage.closest('figure').querySelector('.signal-toggle');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function mount() {
@@ -25,7 +25,15 @@ function mount() {
 
   const jade = new THREE.MeshStandardMaterial({ color: 0x70be95, roughness: .44 });
   const amber = new THREE.MeshStandardMaterial({ color: 0xe4b96e, roughness: .38 });
-  const lineMaterial = new THREE.LineBasicMaterial({ color: 0x84c4a7, transparent: true, opacity: .35 });
+  const lineMaterial = new THREE.LineBasicMaterial({ transparent: true });
+  function applyTheme() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    lineMaterial.color.setHex(dark ? 0x9cdec0 : 0x397452);
+    lineMaterial.opacity = dark ? .48 : .44;
+    jade.color.setHex(dark ? 0x82d5ab : 0x33815a);
+    amber.color.setHex(dark ? 0xf0c67e : 0xaa6624);
+  }
+  applyTheme();
   const routes = Array.from({ length: 8 }, (_, i) => {
     const angle = i * Math.PI / 4;
     return new THREE.CatmullRomCurve3([
@@ -110,6 +118,11 @@ function mount() {
 
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(stage);
   document.addEventListener('visibilitychange', sync);
+  new MutationObserver(() => {
+    if (contextLost) return;
+    applyTheme();
+    paint();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   reducedMotion.addEventListener('change', event => { paused = event.matches; sync(); });
   stage.addEventListener('pointermove', event => {
     if (event.pointerType === 'mouse') target = (event.offsetX / stage.clientWidth - .5) * .34;
