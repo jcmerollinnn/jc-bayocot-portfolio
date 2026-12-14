@@ -40,7 +40,7 @@
       <a class="profile-mark company-logo" href="https://www.lightreach.io/" aria-label="Visit the Lightreach website" data-tooltip="Visit Lightreach"><img src="https://www.lightreach.io/icon.svg" alt="" width="26" height="16"></a>
       <p class="role"><strong>Founding Engineer · Lightreach</strong><span>Dec 2025 – Dec 2026</span></p>
     </div>
-    <p class="intro">I’m an AI product engineer based in Metro Manila. I build full-stack applications, AI workflows, and integrations that hold up in everyday use.</p></div>
+    <p class="intro">AI product engineer in Metro Manila. I build full-stack apps, data pipelines, and AI workflows.</p></div>
     <div class="profile-links" aria-label="Find me elsewhere">
       <a class="profile-card" href="https://github.com/bayocotjc">
         <span class="profile-mark code-mark" aria-hidden="true">&gt;_</span>
@@ -59,12 +59,35 @@
       </a>
     </div>
   </section>
-  <section class="personal-section" id="about">
-    <h2>About</h2>
-    <p>I earned a BS in Computer Science with a specialization in Intelligent Systems. At Lightreach, I worked directly with founders and client stakeholders to turn ambiguous requests into tested software. I’m bringing that experience to the independent products I want to build.</p>
+  <section class="personal-section" id="workflow-lab">
+    <h2>Try the signal workflow</h2>
+    <p>Rank sample notes, then pick a signal to draft a brief.</p>
+    <ol class="lab-stages" aria-label="Pipeline totals">
+      <li><strong id="lab-count-input">0</strong> notes</li>
+      <li><strong id="lab-count-unique">0</strong> unique</li>
+      <li><strong id="lab-count-ranked">0</strong> ranked</li>
+    </ol>
+    <div class="lab" data-workflow-lab>
+      <form class="lab-input">
+        <div class="lab-label"><label for="lab-notes">Notes</label><button class="button" type="button" id="lab-reset">Reset sample</button></div>
+        <textarea id="lab-notes" rows="7" maxlength="2400" required aria-describedby="lab-hint"></textarea>
+        <p class="lab-hint" id="lab-hint">One note per line. Processing stays in your browser.</p>
+        <button class="button lab-primary" type="submit">Rank signals</button>
+      </form>
+      <div class="lab-results">
+        <h3>Ranked signals</h3>
+        <p class="lab-hint" id="lab-status" role="status"></p>
+        <ol id="lab-list" class="lab-list"></ol>
+        <h4 id="lab-brief-title">Draft brief</h4>
+        <pre id="lab-brief" class="lab-brief" aria-labelledby="lab-brief-title" tabindex="0"></pre>
+        <button class="button" type="button" id="lab-ai" hidden>Draft with on-device AI</button>
+        <p class="lab-hint" id="lab-ai-status" role="status"></p>
+      </div>
+      <noscript><p>Enable JavaScript to try the workflow.</p></noscript>
+    </div>
   </section>
   <section class="personal-section" id="work">
-    <h2>Inside my work at Lightreach</h2>
+    <h2>Work at Lightreach</h2>
     <div class="work-list">
       <article class="case" id="conversation">
         <a class="project-media app-screens" href="https://www.actionairy.com/" aria-label="Visit the official Actionairy website">
@@ -73,13 +96,9 @@
         </a>
         <div class="copy">
           <h3><a class="project-title" href="https://www.actionairy.com/">Actionairy</a></h3>
-          <p>Actionairy connects conversations and research to work a product or engineering team can act on.</p>
-          <dl class="case-details">
-            <dt>My role</dt><dd>I contributed onboarding, voice demos, and integrations within the founder-led architecture. I tested handoffs and investigated failures in task persistence, repository routing, and execution.</dd>
-            <dt>Decision and trade-off</dt><dd>I tested what happened after a task was created, including whether it persisted and reached the intended repository. An end-to-end check takes more setup than testing an integration in isolation, but it catches failures across system boundaries.</dd>
-            <dt>Outcome and lesson</dt><dd>The tests surfaced failures across those handoffs. I learned to verify the saved state and destination as well as the immediate response.</dd>
-          </dl>
-          <p class="evidence-caption">Public screenshots show the task and engineering workflows I helped integrate and test.</p>
+          <p>AI workflows that turn conversations into engineering tasks.</p>
+          <p><strong>My work:</strong> Onboarding, voice demos, and integrations in a founder-led architecture.</p>
+          <p><strong>What I tested:</strong> Whether tasks persisted and reached the right repository.</p>
           <a class="project-source" href="https://www.actionairy.com/">Visit Actionairy ↗</a>
         </div>
       </article>
@@ -89,13 +108,9 @@
         </a>
         <div class="copy">
           <h3><a class="project-title" href="https://setmaker.co/">Setmaker</a></h3>
-          <p>Setmaker lets creators build and embed interactive content. Clients needed more control over how visitors accessed clips and how staff reviewed responses.</p>
-          <dl class="case-details">
-            <dt>My role</dt><dd>I delivered client requests and production fixes across per-clip QR workflows, onboarding, customization, questions and feedback, reporting, and release testing.</dd>
-            <dt>Decision and trade-off</dt><dd>Per-clip access gives creators a more specific entry point than a link to the whole set. It also adds a path to check alongside the normal visitor flow.</dd>
-            <dt>Outcome and lesson</dt><dd>I verified with the client that an admin could open a set and see its responses. Working through the workflow together showed why a ticket is best checked from the user’s actual entry point.</dd>
-          </dl>
-          <p class="evidence-caption">The image is from Setmaker’s official public demo.</p>
+          <p>Tools for creating and embedding interactive content.</p>
+          <p><strong>My work:</strong> Per-clip QR access, customization, and feedback tools.</p>
+          <p><strong>What I verified:</strong> Admins could review responses by set.</p>
           <a class="project-source" href="https://setmaker.co/">Visit Setmaker ↗</a>
         </div>
       </article>
@@ -105,13 +120,8 @@
     <h2>Signal/Crawl <span class="section-context">within Actionairy</span></h2>
     <article class="case pipeline-case">
       <div class="copy">
-        <p>Market research had to surface distinct, relevant opportunities even when sources returned duplicate or inconsistent evidence.</p>
-        <ol class="pipeline pipeline-flow" aria-label="Signal and Crawl pipeline stages"><li>Collect evidence</li><li>Normalize</li><li>Deduplicate</li><li>Classify</li><li>Rank</li></ol>
-        <dl class="case-details">
-          <dt>My role and stack</dt><dd>I contributed to the Python pipeline integrating SerpAPI and Firecrawl, with API and CLI workflows and automated tests.</dd>
-          <dt>Decision and trade-off</dt><dd>I normalized records and kept deduplication state across runs so repeated evidence could be filtered before scoring. Persistent state adds bookkeeping and makes it possible to handle repeats across runs.</dd>
-          <dt>Outcome and lesson</dt><dd>The pipeline classifies evidence by relevance and ranks opportunities. I learned to test how repeated inputs move through the pipeline before evaluating the ranking.</dd>
-        </dl>
+        <p>I built and tested Python components that collected research through SerpAPI and Firecrawl, removed repeat evidence across runs, and ranked distinct opportunities.</p>
+        <a class="project-source" href="#workflow-lab">Try the workflow ↑</a>
       </div>
     </article>
   </section>
@@ -119,39 +129,9 @@
     <h2>Skills</h2>
     <ul class="pipeline"><li>Python</li><li>FastAPI</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>JavaScript</li><li>NestJS</li><li>PostgreSQL</li><li>SQL</li><li>REST / GraphQL</li><li>GitHub Actions</li><li>Docker</li><li>Claude Code</li><li>OpenAI Codex</li></ul>
   </section>
-  <section class="personal-section" id="workflow-lab">
-    <h2>From signal to engineering brief</h2>
-    <p>Try a browser demo of the workflow I worked on at Lightreach. Start with synthetic notes or add your own, then see which signals the rules prioritize and why.</p>
-    <div class="lab" data-workflow-lab>
-      <form class="lab-input">
-        <div class="lab-label"><label for="lab-notes">Research and support notes</label><button class="button" type="button" id="lab-reset">Reset sample</button></div>
-        <textarea id="lab-notes" rows="7" maxlength="2400" required aria-describedby="lab-hint"></textarea>
-        <p class="lab-hint" id="lab-hint">One note per line. Notes are processed in your browser.</p>
-        <button class="button lab-primary" type="submit">Rank signals</button>
-      </form>
-      <div class="lab-results">
-        <h3>Ranked signals</h3>
-        <p class="lab-hint" id="lab-status" role="status"></p>
-        <ol id="lab-list" class="lab-list"></ol>
-        <label class="lab-label" for="lab-brief">Draft engineering brief</label>
-        <pre id="lab-brief" class="lab-brief" tabindex="0"></pre>
-        <button class="button" type="button" id="lab-ai" hidden>Draft with on-device AI</button>
-        <p class="lab-hint" id="lab-ai-status" role="status"></p>
-      </div>
-      <noscript><p>The case studies above describe the workflow. Enable JavaScript to try it here.</p></noscript>
-    </div>
-  </section>
-  <section class="personal-section" id="principles">
-    <h2>Engineering principles</h2>
-    <ul class="principles">
-      <li><strong>Start with the user’s workflow.</strong> Test with the same entry point, permissions, and handoffs they rely on.</li>
-      <li><strong>Give AI workflows testable boundaries.</strong> Keep evidence, ranking, task creation, and execution traceable.</li>
-      <li><strong>Test repeated runs.</strong> Check how integrations behave when the same input arrives again or a step fails halfway through.</li>
-    </ul>
-  </section>
   <section class="personal-section" id="independent">
     <h2>Independent experiments and writing</h2>
-    <p>I’m exploring small AI tools for research and product workflows. I’ll share experiments and engineering notes here as they’re ready.</p>
+    <a href="https://github.com/bayocotjc">See my public code on GitHub ↗</a>
   </section>
   <section class="personal-section" id="github">
     <h2>GitHub activity</h2>
@@ -185,7 +165,7 @@
     <div class="postcard">
       <div>
         <h2>Say hi</h2>
-        <p>Working on an AI product or looking for an engineer to help ship it?</p>
+        <p>Let’s talk about what you’re building.</p>
         <div class="links"><a href="mailto:bayocotjc@gmail.com">bayocotjc@gmail.com</a><a href="https://www.linkedin.com/in/jcbayocot/">LinkedIn ↗</a></div>
       </div>
       <div class="stamp" aria-hidden="true"><pre> .---.

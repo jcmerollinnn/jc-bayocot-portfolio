@@ -33,7 +33,7 @@
       "Reproduce the reported " + category + " issue or request in a test workspace.",
       "",
       "Acceptance check",
-      "Document the starting state and expected result. Verify the primary path and one retry before proposing a release."
+      "Verify the expected result on the main path and one retry."
     ].join("\n");
   }
 
@@ -54,7 +54,10 @@
     }).filter(item => item.score > 0).sort((a, b) => b.score - a.score);
     const ignored = [...unique.values()].filter(note => !rules.some(rule => rule.pattern.test(note))).length;
     const repeats = rows.length - unique.size;
-    status.textContent = ranked.length + " ranked · " + repeats + " repeated or empty after normalization · " + ignored + " outside demo rules";
+    field("lab-count-input").textContent = rows.length;
+    field("lab-count-unique").textContent = unique.size;
+    field("lab-count-ranked").textContent = ranked.length;
+    status.textContent = repeats + " duplicates or blank signals removed · " + ignored + " outside demo rules";
     for (const signal of ranked) {
       const item = document.createElement("li");
       const button = document.createElement("button");

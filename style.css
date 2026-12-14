@@ -389,3 +389,16 @@ nav { row-gap: 5px; }
 .lab-brief { white-space: pre-wrap; }
 #lab-ai-status { margin-top: 5px; }
 @media (max-width: 690px) { .lab { grid-template-columns: 1fr; } }
+.lab-stages {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  gap: 8px;
+}
+.lab-stages li { padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: .78rem; }
+.lab-stages strong { color: var(--accent); font-family: var(--mono); }
+.lab { margin-top: 10px; }
+.lab-brief { max-height: 12rem; overflow: auto; }
+.project-media { height: clamp(165px, 25vw, 220px); }
