@@ -37,12 +37,7 @@
     ].join("\n");
   }
 
-  function rank() {
-    list.replaceChildren();
-    selected = undefined;
-    brief.textContent = "No signal selected.";
-    aiStatus.textContent = "";
-    const rows = notes.value.split("\n").map(line => line.trim()).filter(Boolean);
+  function scoreNotes(rows) {
     const unique = new Map();
     for (const note of rows) {
       const key = note.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
@@ -53,7 +48,16 @@
       return { note, matches, score: matches.reduce((sum, rule) => sum + rule.weight, 0) };
     }).filter(item => item.score > 0).sort((a, b) => b.score - a.score);
     const ignored = [...unique.values()].filter(note => !rules.some(rule => rule.pattern.test(note))).length;
-    const repeats = rows.length - unique.size;
+    return { unique, ranked, ignored, repeats: rows.length - unique.size };
+  }
+
+  function rank() {
+    list.replaceChildren();
+    selected = undefined;
+    brief.textContent = "No signal selected.";
+    aiStatus.textContent = "";
+    const rows = notes.value.split("\n").map(line => line.trim()).filter(Boolean);
+    const { unique, ranked, ignored, repeats } = scoreNotes(rows);
     field("lab-count-input").textContent = rows.length;
     field("lab-count-unique").textContent = unique.size;
     field("lab-count-ranked").textContent = ranked.length;
@@ -120,4 +124,42 @@
   });
   notes.value = sample;
   rank();
+
+  const demoRows = [
+    "Admins requested a CSV export.",
+    "Import retries block onboarding.",
+    "Import retries block onboarding!"
+  ];
+  const demoList = field("hero-signals");
+  const demoButton = field("hero-rank");
+  const demoResult = field("hero-demo-result");
+
+  function renderDemoRows(rows) {
+    demoList.replaceChildren(...rows.map(note => {
+      const item = document.createElement("li");
+      item.textContent = note;
+      return item;
+    }));
+  }
+
+  let showingResults = false;
+  renderDemoRows(demoRows);
+  demoButton.hidden = false;
+  demoButton.addEventListener("click", () => {
+    showingResults = !showingResults;
+    if (!showingResults) {
+      renderDemoRows(demoRows);
+      demoResult.replaceChildren();
+      demoButton.textContent = "Rank these signals";
+      return;
+    }
+    const { ranked, repeats } = scoreNotes(demoRows);
+    renderDemoRows(ranked.map(signal => signal.note));
+    const summary = document.createElement("p");
+    summary.textContent = repeats + " duplicate removed · " + ranked.length + " signals ranked";
+    const brief = document.createElement("p");
+    brief.textContent = "Next step: Re-run the import twice and check that onboarding completes without duplicate records.";
+    demoResult.replaceChildren(summary, brief);
+    demoButton.textContent = "Reset demo";
+  });
 })();
