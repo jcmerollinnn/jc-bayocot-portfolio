@@ -8,3 +8,6 @@ tailwind.config.cjs
 components.json
 THIRD_PARTY_NOTICES.md
 build.mjs
+.env*
+.vercel
+.git
