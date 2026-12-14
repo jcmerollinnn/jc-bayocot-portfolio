@@ -1,5 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pause, Play, X } from 'lucide-react';
+import { createSpring } from './motion-spring';
+
+const WALK_SPEED = 30;
+const GREETING_DURATION = 2200;
 
 export function RoamingPet() {
   const [visible, setVisible] = useState(true);
@@ -23,6 +27,8 @@ export function RoamingPet() {
     if (!visible) { restore.current?.focus(); return; }
     const context = canvas.current.getContext('2d');
     const state = motion.current;
+    const stride = createSpring({ stiffness: 280, damping: 22 });
+    const hop = createSpring({ stiffness: 520, damping: 16 });
     let frame;
     let previous;
     let elapsed = 0;
@@ -33,10 +39,13 @@ export function RoamingPet() {
       const max = Math.max(12, innerWidth - 166);
       const walking = !paused && !state.hover && now > state.reactionUntil;
       if (walking) {
-        elapsed += delta;
-        state.x += state.direction * delta * 30;
-        if (state.x >= max) state.direction = -1;
-        if (state.x <= 12) state.direction = 1;
+        const speed = stride.step(state.direction * WALK_SPEED, delta);
+        elapsed += delta * Math.abs(speed) / WALK_SPEED;
+        state.x += speed * delta;
+        if (state.x > max) state.direction = -1;
+        if (state.x < 12) state.direction = 1;
+      } else {
+        stride.reset();
       }
       state.x = Math.max(12, Math.min(max, state.x));
       pet.current.style.transform = `translateX(${state.x}px)`;
@@ -45,6 +54,11 @@ export function RoamingPet() {
       const shell = dark() ? '#9ac4a7' : '#50866b';
       const edge = dark() ? '#d2e8d5' : '#294b38';
       const happy = now < state.reactionUntil;
+      const greetingStarted = state.reactionUntil - GREETING_DURATION;
+      // The sprite hops inside its hit area so the button remains easy to click.
+      const hopTarget = happy && now - greetingStarted < 90 ? -8 : 0;
+      const lift = paused ? 0 : Math.min(0, hop.step(hopTarget, delta));
+      canvas.current.style.transform = `translateY(${lift}px)`;
       const step = walking ? Math.floor(elapsed * 7) % 2 : 0;
       const bob = walking && step ? 1 : 0;
       context.save();
@@ -76,7 +90,7 @@ export function RoamingPet() {
   }, [visible, paused]);
 
   const greet = text => {
-    motion.current.reactionUntil = performance.now() + 2200;
+    motion.current.reactionUntil = performance.now() + GREETING_DURATION;
     setMessage(text || ['Hi!', 'Enjoy exploring.', 'Thanks for stopping by.'][greetingCount.current++ % 3]);
     clearTimeout(greetingTimer.current);
     greetingTimer.current = setTimeout(() => setMessage(''), 2600);
