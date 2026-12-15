@@ -76,3 +76,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+## Wordmarks and typography
+
+- The light and dark Setmaker wordmarks are from https://setmaker.co/img/text-icon-logo-light.svg and https://setmaker.co/img/text-icon-logo-dark.svg.
+- The Light Reach mark and Aspekta 500 webfont are from https://www.lightreach.io/icon.svg and https://www.lightreach.io/fonts/webfonts/Aspekta-500.woff2.
+- Aspekta is by Ivo Dolenc. The SIL Open Font License is included in `assets/aspekta-OFL.txt`.

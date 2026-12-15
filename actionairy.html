@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actionairy Case Study | Juan Carlos Bayocot</title>
+<meta name="description" content="How Juan Carlos Bayocot helped build Actionairy’s Python research pipeline at Light Reach, from evidence collection and deduplication to ranking and task checks.">
+<link rel="canonical" href="https://bayocotjc.vercel.app/actionairy.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bayocotjc.vercel.app/actionairy.html">
+<meta property="og:title" content="Actionairy Case Study | Juan Carlos Bayocot">
+<meta property="og:description" content="How Juan Carlos Bayocot helped build Actionairy’s Python research pipeline at Light Reach, from evidence collection and deduplication to ranking and task checks.">
+<meta property="og:site_name" content="Juan Carlos Bayocot">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://bayocotjc.vercel.app/actionairy.html#case-study",
+  "headline": "Turning web research into ranked opportunities",
+  "description": "How Juan Carlos Bayocot helped build Actionairy’s Python research pipeline at Light Reach, from evidence collection and deduplication to ranking and task checks.",
+  "mainEntityOfPage": "https://bayocotjc.vercel.app/actionairy.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://bayocotjc.vercel.app/#juan-carlos-bayocot",
+    "name": "Juan Carlos Bayocot",
+    "url": "https://bayocotjc.vercel.app/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Actionairy",
+    "url": "https://www.actionairy.com/"
+  }
+}
+</script>
+<link rel="icon" href="favicon.png" type="image/png">
+<script>
+  const systemTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  let theme;
+  try { theme = localStorage.getItem("jc-portfolio-theme"); } catch {}
+  document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : systemTheme;
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="case-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="./">JC Bayocot</a>
+  <nav aria-label="Main"><a href="./#work">Selected work</a><a href="./#contact">Contact</a></nav>
+</header>
+<main class="wrap" id="main">
+  <article aria-labelledby="case-study">
+    <div class="case-page-intro">
+      <p>Actionairy at Light Reach</p>
+      <h1 id="case-study">Turning web research into ranked opportunities</h1>
+      <p>By <a rel="author" href="./">Juan Carlos Bayocot</a></p>
+    </div>
+    <section>
+      <h2>The problem</h2>
+      <p>Research runs can surface the same sources or evidence again and again. Actionairy needed to turn results from search and web pages into a list a team could review and prioritize.</p>
+    </section>
+    <section>
+      <h2>What I built</h2>
+      <p>At Light Reach, I built and tested Python components in the Signal/Crawl research pipeline. I contributed to three stages of the workflow.</p>
+      <ol>
+        <li><strong>Collect.</strong> Use SerpAPI and Firecrawl to gather evidence from search results and web pages.</li>
+        <li><strong>Deduplicate.</strong> Check incoming evidence against previous runs and filter out material already seen.</li>
+        <li><strong>Rank.</strong> Prioritize distinct opportunities for a human reviewer.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>What I tested in the product</h2>
+      <p>I contributed to onboarding, voice demos, and integrations. For the task workflow, I tested whether a task stayed saved after creation and whether it reached the intended repository.</p>
+      <p><a href="https://apps.apple.com/app/actionairy/id6748028096">See the public product screenshots on the App Store</a></p>
+    </section>
+  </article>
+  <nav class="case-page-links" aria-label="Continue reading">
+    <a href="https://www.actionairy.com/">Visit Actionairy</a>
+    <a href="setmaker.html">Read the Setmaker case study</a>
+    <a href="./#contact">Discuss a project</a>
+  </nav>
+</main>
+<footer class="wrap"><span>© Juan Carlos Bayocot</span><a href="cv.html">Engineering CV</a></footer>
+</body>
+</html>
