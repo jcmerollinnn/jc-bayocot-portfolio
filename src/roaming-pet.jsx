@@ -27,6 +27,7 @@ export function RoamingPet() {
   useEffect(() => {
     if (!visible) { restore.current?.focus(); return; }
     const context = canvas.current.getContext('2d');
+    const lane = pet.current.parentElement;
     const state = motion.current;
     const stride = createSpring({ stiffness: 280, damping: 22 });
     const hop = createSpring({ stiffness: 520, damping: 16 });
@@ -37,7 +38,7 @@ export function RoamingPet() {
     const render = now => {
       const delta = previous === undefined ? 0 : Math.min((now - previous) / 1000, .05);
       previous = now;
-      const max = Math.max(12, innerWidth - 166);
+      const max = Math.max(12, lane.clientWidth - 166);
       const walking = !mobileDock.matches && !paused && !state.hover && now > state.reactionUntil;
       if (walking) {
         const speed = stride.step(state.direction * WALK_SPEED, delta);

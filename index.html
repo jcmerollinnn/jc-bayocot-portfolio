@@ -28,7 +28,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="#top" aria-label="Juan Carlos Bayocot, home"><img src="https://www.lightreach.io/assets/jc-D1Cs4i-U.png" alt="" width="38" height="38"><span>JC Bayocot<small>AI product engineer</small></span></a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#stack">Skills</a><a href="#contact">Contact</a><a class="nav-cv" href="cv.html">CV</a><span id="quick-navigation"></span><button class="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false">
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#stack">Skills</a><a href="#contact">Contact</a><span id="quick-navigation"></span><button class="theme-toggle" type="button" hidden aria-label="Dark mode" aria-pressed="false">
   <span class="theme-light" aria-hidden="true">Light</span>
   <span class="theme-dark" aria-hidden="true">Dark</span>
 </button></nav>
@@ -43,23 +43,10 @@
       <a class="profile-mark company-logo" href="https://www.lightreach.io/" aria-label="Visit the Lightreach website" data-tooltip="Visit Lightreach"><img src="https://www.lightreach.io/icon.svg" alt="" width="26" height="16"></a>
       <p class="role"><strong>Founding Engineer · Lightreach</strong><span>Dec 2025 – Dec 2026</span></p>
     </div>
-    <p class="intro">I turn research into work a team can act on. At Lightreach, I helped build Actionairy’s research pipeline and shipped features for Setmaker.</p></div>
-    <div class="profile-links" aria-label="Find me elsewhere">
-      <a class="profile-card" href="https://github.com/bayocotjc">
-        <span class="profile-mark code-mark" aria-hidden="true">&gt;_</span>
-        <span class="profile-text"><strong>GitHub</strong><small>My public code · @bayocotjc</small></span>
-        <span class="profile-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="profile-card" href="mailto:bayocotjc@gmail.com">
-        <span class="profile-mark note-mark" aria-hidden="true">✉</span>
-        <span class="profile-text"><strong>Get in touch</strong><small>bayocotjc@gmail.com</small></span>
-        <span class="profile-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="profile-card" href="cv.html">
-        <span class="profile-mark paper-mark" aria-hidden="true">CV</span>
-        <span class="profile-text"><strong>Engineering CV</strong><small>Experience and stack at a glance</small></span>
-        <span class="profile-arrow" aria-hidden="true">↗</span>
-      </a>
+    <p class="intro">I turn research into work a team can act on. At <span class="intro-brand intro-brand--lightreach">Lightreach</span>, I helped build <span class="intro-brand intro-brand--actionairy">Actionairy’s</span> research pipeline and shipped features for <span class="intro-brand intro-brand--setmaker">Setmaker.</span></p></div>
+    <div class="hero-actions">
+      <a class="project-cta" href="#work">See selected work</a>
+      <a href="#contact">Discuss a project</a>
     </div>
     </div>
       <figure class="signal-figure" aria-label="Signal/Crawl pipeline illustration">
@@ -100,23 +87,22 @@
       </figure>
     </div>
   </section>
-  <section class="personal-section" id="work">
-    <article class="signal-chapter" id="signal-crawl" aria-labelledby="signal-title">
-      <div class="signal-story">
-        <p class="section-eyebrow">Signal/Crawl · Actionairy</p>
-        <h2 id="signal-title">From scattered research to ranked opportunities.</h2>
-        <p>At Lightreach, I built and tested Python components that collected research with SerpAPI and Firecrawl, removed repeated evidence across runs, and ranked distinct opportunities.</p>
-        <a class="project-source" href="https://www.actionairy.com/">About Actionairy ↗</a>
-      </div>
-      <ol class="signal-evidence" aria-label="Signal/Crawl pipeline">
-        <li><strong>Collect</strong><span>Gather research from search and web pages.</span></li>
-        <li><strong>Deduplicate</strong><span>Remove repeat evidence across runs.</span></li>
-        <li><span class="signal-landing" aria-hidden="true"></span><strong>Rank</strong><span>Prioritize distinct opportunities for review.</span></li>
-      </ol>
-    </article>
-    <div class="section-heading chapter-heading"><h2>From pipeline to product.</h2></div>
+  <section class="personal-section" id="work" aria-labelledby="signal-title">
+    <div class="section-heading"><h2 id="signal-title">Selected work</h2></div>
     <div class="work-list">
-      <article class="case" id="conversation">
+      <article class="case" id="conversation" aria-labelledby="actionairy-title">
+        <div class="copy">
+          <h3 id="actionairy-title" class="project-title"><img src="assets/actionairy.svg" alt="" width="28" height="28">Actionairy</h3>
+          <p class="case-outcome">From scattered research to ranked opportunities</p>
+          <p>At Lightreach, I built and tested Python components for Actionairy’s Signal/Crawl pipeline. They collected evidence with SerpAPI and Firecrawl, filtered out repeats across runs, and ranked distinct opportunities for a team to review.</p>
+          <ol class="signal-evidence" id="signal-crawl" role="list" aria-label="Signal/Crawl pipeline">
+            <li><strong>Collect</strong><span>Gather evidence from search results and web pages.</span></li>
+            <li><strong>Deduplicate</strong><span>Filter evidence already seen in earlier runs.</span></li>
+            <li><span class="signal-landing" aria-hidden="true"></span><strong>Rank</strong><span>Prioritize distinct opportunities for review.</span></li>
+          </ol>
+          <p>I also contributed onboarding, voice demos, and integrations. In the task workflow, I tested whether tasks were saved and reached the intended repository.</p>
+          <div class="project-links"><a class="project-source" href="https://www.actionairy.com/">Visit Actionairy</a><a class="project-source" href="https://apps.apple.com/app/actionairy/id6748028096" aria-label="Actionairy on the App Store">App Store</a><a class="project-source" href="https://play.google.com/store/apps/details?id=com.actionairy.app" aria-label="Actionairy on Google Play">Google Play</a></div>
+        </div>
         <figure class="project-media app-screens">
           <div class="app-evidence-pair">
             <a href="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/76/0d/33/760d3312-9801-70b0-00ef-e36db65d37ca/actionairy-ios-04-engineering-1242x2688.png/460x996bb-60.jpg" aria-label="Open full-size actionairy engineering screen screenshot"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/76/0d/33/760d3312-9801-70b0-00ef-e36db65d37ca/actionairy-ios-04-engineering-1242x2688.png/460x996bb-60.jpg" alt="Actionairy engineering screen" width="460" height="996" loading="lazy"></a>
@@ -124,21 +110,36 @@
           </div>
           <figcaption class="evidence-caption">Public App Store screenshots</figcaption>
         </figure>
-        <div class="copy">
-          <h3><a class="project-title" href="https://www.actionairy.com/"><img src="assets/actionairy.svg" alt="" width="28" height="28">Actionairy</a></h3>
-          <p>I contributed onboarding, voice demos, and integrations within a founder-led architecture.</p>
-          <p class="project-verification">I tested whether tasks persisted and reached the right repository.</p>
-          <div class="project-links"><a class="project-source" href="https://www.actionairy.com/">Website</a><a class="project-source" href="https://apps.apple.com/app/actionairy/id6748028096" aria-label="Actionairy on the App Store">App Store</a><a class="project-source" href="https://play.google.com/store/apps/details?id=com.actionairy.app" aria-label="Actionairy on Google Play">Google Play</a></div>
-        </div>
       </article>
-      <article class="case" id="delivery">
+      <article class="case" id="delivery" aria-labelledby="setmaker-title">
         <div class="copy">
-          <h3><a class="project-title" href="https://setmaker.co/"><img src="assets/setmaker.png" alt="" width="28" height="28">Setmaker</a></h3>
-          <p>I delivered per-clip QR access, customization, feedback tools, and production fixes for interactive sets.</p>
-          <p class="project-verification">I verified that admins could review responses by set.</p>
-          <a class="project-source" href="https://setmaker.co/">Visit Setmaker ↗</a>
+          <h3 id="setmaker-title" class="project-title"><img src="assets/setmaker.png" alt="" width="28" height="28">Setmaker</h3>
+          <p class="case-outcome">Clip access and feedback for interactive video</p>
+          <p>I shipped clip-level QR access, customization, and feedback features. I also verified that admins could review responses by set.</p>
+          <a class="project-source" href="https://setmaker.co/">Visit Setmaker</a>
         </div>
+        <dl class="case-workflow">
+          <div>
+            <dt>Viewer</dt>
+            <dd>Scan a QR code to open the relevant clip.</dd>
+          </div>
+          <div>
+            <dt>Admin</dt>
+            <dd>Open a set to review its responses.</dd>
+          </div>
+        </dl>
       </article>
+    </div>
+  </section>
+  <section class="personal-section signoff" id="contact">
+    <div class="postcard">
+      <div>
+        <h2>Tell me what you’re building</h2>
+        <p>Send me a short note about your project, where you need help, and any deadline you’re working toward.</p>
+        <div class="links"><a href="mailto:bayocotjc@gmail.com?subject=Portfolio%20project%20inquiry">Email me about a project</a><a href="https://www.linkedin.com/in/jcbayocot/">LinkedIn ↗</a></div>
+      </div>
+
+      <div id="roaming-pet-root"></div>
     </div>
   </section>
   <section class="personal-section" id="stack">
@@ -190,19 +191,8 @@
       </a>
     </div>
   </section>
-  <section class="personal-section signoff" id="contact">
-    <div class="postcard">
-      <div>
-        <h2>Say hi</h2>
-        <p>Let’s talk about what you’re building.</p>
-        <div class="links"><a href="mailto:bayocotjc@gmail.com">bayocotjc@gmail.com</a><a href="https://www.linkedin.com/in/jcbayocot/">LinkedIn ↗</a></div>
-      </div>
-
-      <div id="roaming-pet-root"></div>
-    </div>
-  </section>
 </main>
-<footer class="wrap"><span>© Juan Carlos Bayocot</span><div class="links"><a href="https://github.com/bayocotjc">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
+<footer class="wrap"><span>© Juan Carlos Bayocot</span><div class="links"><a href="https://github.com/bayocotjc">GitHub ↗</a><a href="cv.html">Engineering CV</a><a href="#top">Back to top ↑</a></div></footer>
     <div class="ascii-backdrop" aria-hidden="true"><pre><span class="ascii-row" style="--delay:0ms">.                                                                  .</span><span class="ascii-row" style="--delay:23ms">                                               .</span><span class="ascii-row" style="--delay:46ms">                           .                                                                  .</span><span class="ascii-row" style="--delay:69ms">       .                                                                  .</span><span class="ascii-row" style="--delay:92ms">                                                      ....,,..</span><span class="ascii-row" style="--delay:115ms">                                                 ...,,,,,,,,,,..</span><span class="ascii-row" style="--delay:138ms">              .                            ..,,:::;;;;;;;;::,,..                 .</span><span class="ascii-row" style="--delay:161ms">                                      ..,,:;;++***###***++;;::,,..</span><span class="ascii-row" style="--delay:184ms">                                     .,:;++*##%%@@@@@%%%#**++;;::,,,,,,,,,,,,,</span><span class="ascii-row" style="--delay:207ms">                     .              .,:;+*#%@@@@%%%%##***+++++++++++;;;;;;;:::,,.       .</span><span class="ascii-row" style="--delay:230ms"> .                                 .,:;+*#######***++;;;;:::;;;++**#%####**++;:,,.</span><span class="ascii-row" style="--delay:253ms">                                  .,:;+****+++;;;::,,,,...,,,::;++*#%%@@@@%#*+;:,.</span><span class="ascii-row" style="--delay:276ms">                                 .,:;+**++;;::,..           .,,:;+**#%%@@@@@%#*+;,..           .</span><span class="ascii-row" style="--delay:299ms">        .                      .,:;+**#*+;:,,.                .,::;+**##%%%%@%#*+;:,,.</span><span class="ascii-row" style="--delay:322ms">                              ,:;++*#%#*+;:,.          .          ,::;;++***##%%#*++;::,,,.</span><span class="ascii-row" style="--delay:345ms">                             .,:;+*##%#*+;,.                         ..,,::;++*#%%##***++;;:</span><span class="ascii-row" style="--delay:368ms">               .             .,:;+**###+;:,.                              ..,:;+#%@@%%%##**+;</span><span class="ascii-row" style="--delay:391ms">                              .,::;++**+;:,.                  .             .,:;*#%@@@@@%%#*+;:</span><span class="ascii-row" style="--delay:414ms">                                ..,::;+;:,,..                                .,:+*#@@@@@%%#*+;:,</span><span class="ascii-row" style="--delay:437ms">                      .             .,:::,,....                              .,:;+#%@@@@%#*+;:,.</span><span class="ascii-row" style="--delay:460ms">  .                                   .,:,,,,.....                   .       .,:;+*#%%@%#*+;:,..</span><span class="ascii-row" style="--delay:483ms">                                      .,:;::::,,,..                         .,:;++*###%%*+;:,,.</span><span class="ascii-row" style="--delay:506ms">                             .        .,:;+++;;:,,.                         ::;++***####*+;:,,.</span><span class="ascii-row" style="--delay:529ms">         .                            .,:;+*#*+;;:,.                        :;++****###%#*+;:,,..</span><span class="ascii-row" style="--delay:552ms">                                     .,:;++*###*+;:,.                     ::;;+++***##%%#**+;;::,,.</span><span class="ascii-row" style="--delay:575ms">                                      .,:;++**##*+;:,.                ..,,,::;;;+++*##%%##***++;;::</span><span class="ascii-row" style="--delay:598ms">                .                      .,::;;;+++**+;::,.............,,,,,,,:::;;;+**#%%####****++;</span><span class="ascii-row" style="--delay:621ms">                                          ..,,,::;;++*+++;;;;;;;;;:::::::,,,,:::;;+*#########***++;</span><span class="ascii-row" style="--delay:644ms">                                                .,,:;+**#########***++;;;::::::;;++***********++;;</span><span class="ascii-row" style="--delay:667ms">                       .                           .,:;+*#%@@@@@@%%%##**++++;+++**+++***+++++;;::</span><span class="ascii-row" style="--delay:690ms">   .                                                 ,:;+**#%%%@@@@%%%%###*********+++++++;;::,.</span><span class="ascii-row" style="--delay:713ms">                                                      .,::;;+++******++++++++********+++;;::,.</span><span class="ascii-row" style="--delay:736ms">                              .                          ...,,,,,,,:::::;;;++++******++;;:,..    .</span><span class="ascii-row" style="--delay:759ms">          .                                                           ..,,::;;++++++++;::,.</span><span class="ascii-row" style="--delay:782ms">                                                         .               ..,,:::;;;:::,</span><span class="ascii-row" style="--delay:805ms">                                     .                                       ..</span><span class="ascii-row" style="--delay:828ms">                 .                                                                  .</span><span class="ascii-row" style="--delay:851ms">                                                                .</span><span class="ascii-row" style="--delay:874ms">                                            .</span><span class="ascii-row" style="--delay:897ms">                        .                                                                  .</span><span class="ascii-row" style="--delay:920ms">    .                                                                  .</span><span class="ascii-row" style="--delay:943ms">                                                   .</span></pre></div>
 
 <script>
