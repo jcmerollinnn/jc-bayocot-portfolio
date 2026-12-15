@@ -30,12 +30,9 @@ function QuickNavigation() {
     const update = () => {
       const distance = document.documentElement.scrollHeight - innerHeight;
       progress.style.width = `${distance > 0 ? Math.min(100, scrollY / distance * 100) : 0}%`;
-      const atBottom = distance > 0 && scrollY >= distance - 4;
-      const current = atBottom
-        ? sections.find(item => item.link.hash === '#contact')
-        : sections.map(item => ({ ...item, top: item.section.getBoundingClientRect().top }))
-          .filter(item => item.top <= (item.link.hash === '#work' ? Math.max(150, innerHeight * .36) : 150))
-          .sort((a, b) => a.top - b.top).at(-1);
+      const current = sections.map(item => ({ ...item, top: item.section.getBoundingClientRect().top }))
+        .filter(item => item.top <= (item.link.hash === '#work' ? Math.max(150, innerHeight * .36) : 150))
+        .sort((a, b) => a.top - b.top).at(-1);
       links.forEach(link => {
         if (link === current?.link) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
