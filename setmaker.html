@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setmaker Case Study | Juan Carlos Bayocot</title>
+<meta name="description" content="How Juan Carlos Bayocot shipped clip-level QR access, customization, and feedback features for Setmaker and verified how admins review responses by set.">
+<link rel="canonical" href="https://bayocotjc.vercel.app/setmaker.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bayocotjc.vercel.app/setmaker.html">
+<meta property="og:title" content="Setmaker Case Study | Juan Carlos Bayocot">
+<meta property="og:description" content="How Juan Carlos Bayocot shipped clip-level QR access, customization, and feedback features for Setmaker and verified how admins review responses by set.">
+<meta property="og:site_name" content="Juan Carlos Bayocot">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://bayocotjc.vercel.app/setmaker.html#case-study",
+  "headline": "QR access and feedback for interactive video",
+  "description": "How Juan Carlos Bayocot shipped clip-level QR access, customization, and feedback features for Setmaker and verified how admins review responses by set.",
+  "mainEntityOfPage": "https://bayocotjc.vercel.app/setmaker.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://bayocotjc.vercel.app/#juan-carlos-bayocot",
+    "name": "Juan Carlos Bayocot",
+    "url": "https://bayocotjc.vercel.app/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Setmaker",
+    "url": "https://setmaker.co/"
+  }
+}
+</script>
+<link rel="icon" href="favicon.png" type="image/png">
+<script>
+  const systemTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  let theme;
+  try { theme = localStorage.getItem("jc-portfolio-theme"); } catch {}
+  document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : systemTheme;
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="case-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="./">JC Bayocot</a>
+  <nav aria-label="Main"><a href="./#work">Selected work</a><a href="./#contact">Contact</a></nav>
+</header>
+<main class="wrap" id="main">
+  <article aria-labelledby="case-study">
+    <div class="case-page-intro">
+      <p>Setmaker at Light Reach</p>
+      <h1 id="case-study">QR access and feedback for interactive video</h1>
+      <p>By <a rel="author" href="./">Juan Carlos Bayocot</a></p>
+    </div>
+    <section>
+      <h2>The problem</h2>
+      <p>A visitor needs to get from a QR code to a specific clip. The people running the experience need to see feedback in the context of the set it came from.</p>
+    </section>
+    <section>
+      <h2>What I shipped</h2>
+      <p>At Light Reach, I delivered clip-level QR access, customization, and feedback tools for Setmaker. I also shipped production fixes for interactive sets.</p>
+      <dl class="case-workflow">
+        <div>
+          <dt>Viewer</dt>
+          <dd>Scan a clip’s QR code and open that clip.</dd>
+        </div>
+        <div>
+          <dt>Admin</dt>
+          <dd>Open a set and review the responses associated with it.</dd>
+        </div>
+      </dl>
+    </section>
+    <section>
+      <h2>What I verified</h2>
+      <p>I checked that admins could review responses by set. This gave me a concrete way to verify the feedback workflow from the administrator’s side.</p>
+    </section>
+  </article>
+  <nav class="case-page-links" aria-label="Continue reading">
+    <a href="https://setmaker.co/">Visit Setmaker</a>
+    <a href="actionairy.html">Read the Actionairy case study</a>
+    <a href="./#contact">Discuss a project</a>
+  </nav>
+</main>
+<footer class="wrap"><span>© Juan Carlos Bayocot</span><a href="cv.html">Engineering CV</a></footer>
+</body>
+</html>
