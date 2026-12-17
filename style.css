@@ -849,16 +849,17 @@ kbd { font: .6875rem/1.5 var(--mono); border: 1px solid var(--border); border-ra
 .case-page main {
   padding-block: clamp(36px, 7vw, 76px);
 }
-.case-page article { max-width: 68ch; }
+.case-page article, .case-page section, .case-page-intro { max-width: 68ch; }
 .case-page-intro h1 { margin-block: 10px 16px; }
-.case-page article section {
+.case-page section {
   margin-top: 30px;
   padding-top: 22px;
   border-top: 1px solid var(--border);
 }
-.case-page article p + p, .case-page .case-workflow { margin-top: 12px; }
+.case-page main p + p, .case-page .case-workflow { margin-top: 12px; }
 .case-page ol { padding-inline-start: 1.4em; }
 .case-page li + li { margin-top: .45em; }
 .case-page li strong { color: var(--foreground); }
 .case-page-links { margin-top: 30px; }
-.case-page main a { color: var(--accent); }
+.inquiry-address { margin-top: 12px; }
+.case-page main a:not(.project-cta) { color: var(--accent); }
