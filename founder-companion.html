@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Founder Companion Prototype | Juan Carlos Bayocot</title>
+<meta name="description" content="How Juan Carlos Bayocot tested Founder Companion, a local decision journal for founders, using evidence from his engineering portfolio.">
+<link rel="canonical" href="https://bayocotjc.vercel.app/founder-companion.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bayocotjc.vercel.app/founder-companion.html">
+<meta property="og:title" content="Founder Companion Prototype | Juan Carlos Bayocot">
+<meta property="og:description" content="A local decision journal for founders, with a dated test run and its limits.">
+<meta property="og:site_name" content="Juan Carlos Bayocot">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://bayocotjc.vercel.app/founder-companion.html#case-study",
+  "headline": "Founder Companion",
+  "mainEntityOfPage": "https://bayocotjc.vercel.app/founder-companion.html",
+  "author": {
+    "@type": "Person",
+    "@id": "https://bayocotjc.vercel.app/#juan-carlos-bayocot",
+    "name": "Juan Carlos Bayocot",
+    "url": "https://bayocotjc.vercel.app/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Founder Companion",
+    "operatingSystem": "macOS",
+    "creator": { "@id": "https://bayocotjc.vercel.app/#juan-carlos-bayocot" }
+  }
+}
+</script>
+<link rel="icon" href="favicon.png" type="image/png">
+<script>
+  const systemTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  let theme;
+  try { theme = localStorage.getItem("jc-portfolio-theme"); } catch {}
+  document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : systemTheme;
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="case-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="./">JC Bayocot</a>
+  <nav aria-label="Main"><a href="./#work">Selected work</a><a href="./#contact">Contact</a></nav>
+</header>
+<main class="wrap" id="main">
+  <article aria-labelledby="case-study">
+    <div class="case-page-intro">
+      <p>Local macOS prototype</p>
+      <h1 id="case-study">Founder Companion</h1>
+      <p>By <a rel="author" href="./">Juan Carlos Bayocot</a></p>
+      <p>I built a journal for the decisions I make while building a product. It keeps the evidence, recommendation, approval, and recorded result together so I can revisit why I chose a next step.</p>
+    </div>
+    <section>
+      <h2>How it works</h2>
+      <p>You record a note and its source. The prototype uses local rules to propose an action. You can approve or defer it, and completion requires a written result.</p>
+    </section>
+    <section id="local-test">
+      <h2>Portfolio dry run</h2>
+      <p><time datetime="2026-12-17">December 17, 2026</time> · Firsthand test record</p>
+      <p>I used the portfolio’s <a href="actionairy.html">Actionairy research pipeline</a> and <a href="setmaker.html">Setmaker QR and feedback</a> case studies as context. In a disposable copy of the journal, I added a portfolio reference, checked that the recommendation linked to it, approved the action, and tried completing it without a result. The app rejected that attempt. After I supplied a labeled dry-run result, the journal saved it with the completed action.</p>
+      <p>The local interface’s backend passed that end-to-end check. All seven automated tests also passed when rerun on <time datetime="2026-12-18">December 18, 2026</time>.</p>
+    </section>
+    <section>
+      <h2>What still needs testing</h2>
+      <p>The signed macOS build compiled, but the native app aborted on startup in the test environment. The desktop workflow remains open. The portfolio dry run used a simulated outcome and provides no evidence of customer demand.</p>
+    </section>
+  </article>
+  <nav class="case-page-links" aria-label="Continue reading">
+    <a href="./#work">See selected work</a>
+    <a href="services.html">Explore engineering services</a>
+  </nav>
+</main>
+<footer class="wrap"><span>© Juan Carlos Bayocot</span><a href="cv.html">Engineering CV</a></footer>
+</body>
+</html>
