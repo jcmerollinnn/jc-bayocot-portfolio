@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actionairy Case Study | Juan Carlos Bayocot</title>
+<meta property="og:image" content="https://www.lightreach.io/assets/jc-D1Cs4i-U.png"><meta property="og:image:alt" content="JC Bayocot">
 <meta name="description" content="How Juan Carlos Bayocot helped build Actionairy’s Python research pipeline at Light Reach, from evidence collection and deduplication to ranking and task checks.">
 <link rel="canonical" href="https://bayocotjc.vercel.app/actionairy.html">
 <meta property="og:type" content="article">
@@ -44,7 +45,7 @@
   document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : systemTheme;
 </script>
 <link rel="stylesheet" href="style.css">
-</head>
+<link rel="stylesheet" href="case.css"></head>
 <body class="case-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
@@ -67,17 +68,19 @@
       <p>At Light Reach, I built and tested Python components in the Signal/Crawl research pipeline. I contributed to three stages of the workflow.</p>
       <ol>
         <li><strong>Collect.</strong> Use SerpAPI and Firecrawl to gather evidence from search results and web pages.</li>
-        <li><strong>Deduplicate.</strong> Check incoming evidence against previous runs and filter out material already seen.</li>
-        <li><strong>Rank.</strong> Prioritize distinct opportunities for a human reviewer.</li>
+        <li><strong>Deduplicate.</strong> Normalize incoming records so the pipeline can compare them with evidence saved during previous runs. Filter repeats before ranking.</li>
+        <li><strong>Rank.</strong> Classify the remaining evidence for relevance, then rank distinct opportunities for human review.</li>
       </ol>
     </section>
     <section>
-      <h2>What I tested in the product</h2>
-      <p>I contributed to onboarding, voice demos, and integrations. For the task workflow, I tested whether a task stayed saved after creation and whether it reached the intended repository.</p>
+      <h2>How research and task delivery fit together</h2>
+<p>This diagram separates two paths through Actionairy. The founder led the broader architecture. I built Python components in the first path and contributed integrations and workflow tests in the second.</p><figure class="flow"><figcaption>Research path · Components I built and tested</figcaption><ol><li><strong>01 / Sources</strong>SerpAPI search results and pages collected with Firecrawl.</li><li><strong>02 / Python pipeline</strong>Normalize, compare with saved evidence, classify and rank.</li><li><strong>03 / Review</strong>A team reviews distinct opportunities through API or command-line workflows.</li></ol></figure><figure class="flow"><figcaption>Task path · Product context and checks</figcaption><ol><li><strong>01 / Capture</strong>Voice input and onboarding give the AI workflow context.</li><li><strong>02 / Backend</strong>Extract a task, save it and route it to the intended repository.</li><li><strong>03 / Execution</strong>Check the destination and verify what the agent completed.</li></ol></figure></section>
+<section><h2>What I tested in the product</h2>
+      <p>I worked with the founder on onboarding, interactive voice capture demos and API integrations. With asynchronous work, an accepted request leaves an open question. What did the agent actually finish? For the task workflow, I tested whether a task stayed saved after creation and whether it reached the intended repository.</p>
       <p><a href="https://apps.apple.com/app/actionairy/id6748028096">See the public product screenshots on the App Store</a></p>
     </section>
     <section>
-      <h2>Public sources</h2>
+      <h2>Testing and delivery evidence</h2><p>In two days of production workflow testing, I identified and reproduced more than 10 failure modes involving extraction, task persistence, diagnosis, repository routing and execution. This figure comes from my own project records, not a claim of measured customer impact.</p><p>Try the <a href="./#verification">interactive outcome check</a> or <a href="agent-workflow-verification.html">read my engineering note on verifying outcomes</a>.</p></section><section><h2>Public sources</h2>
       <p>Light Reach describes how Actionairy keeps sources, research transcripts, and open questions visible. The App Store screenshots show the public app. The pipeline and task tests above are my firsthand account of the work I contributed.</p>
       <ul>
         <li><a href="https://www.lightreach.io/actionairy/">Light Reach’s Actionairy product overview</a></li>
@@ -88,7 +91,7 @@
   <nav class="case-page-links" aria-label="Continue reading">
     <a href="https://www.actionairy.com/">Visit Actionairy</a>
     <a href="setmaker.html">Read the Setmaker case study</a>
-    <a href="services.html#inquiry">Discuss a research workflow</a>
+    <a class="project-cta" href="services.html#inquiry">Discuss a research workflow</a>
   </nav>
 </main>
 <footer class="wrap"><span>© Juan Carlos Bayocot</span><a href="cv.html">Engineering CV</a></footer>

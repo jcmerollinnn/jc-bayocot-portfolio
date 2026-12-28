@@ -1,0 +1,29 @@
+@font-face{font-family:Overused;src:url(assets/overused-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Overused;src:url(assets/overused-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:Aspekta;src:url(assets/aspekta-500.woff2) format("woff2");font-weight:500;font-display:swap}:root{font:16px/1.65 Overused,Arial,sans-serif;--background:#fafafa;--foreground:#27272a;--muted:#52525b;--accent:#60509a;--border:#dedee1;--soft:#f0eff2;--radius:5px;--mono:Overused,Arial,sans-serif}h1,h2,h3,.brand{font-family:Aspekta,Arial,sans-serif;font-weight:500;letter-spacing:-.045em}a{text-underline-offset:4px}h1{font-size:clamp(2.5rem,6vw,4.65rem);line-height:1.04}.case-page article{max-width:760px}.case-page article section{padding-block:26px}.case-page-intro{margin-bottom:30px}header .brand{font-size:20px}article p{max-width:68ch}footer{margin-top:36px}
+.flow{margin:24px 0;display:grid;gap:14px}
+.flow figcaption{font-size:1rem;color:var(--muted)}
+.flow ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;list-style:none;padding:0}
+.flow ol li{position:relative;border-top:2px solid currentColor;padding:12px 0;margin:0;line-height:1.45}
+.flow li+li:before{content:"→";position:absolute;left:-23px}
+.flow strong{display:block;margin-bottom:6px}
+.case-page .case-page-links{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.case-page main a.project-cta{background:#222;color:white;padding:12px 18px;border-radius:5px}
+.case-page :focus-visible,.resume :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.case-page article,.case-page section,.case-page main,.resume main{min-width:0;overflow-wrap:anywhere}
+@media(max-width:640px){
+.flow ol{grid-template-columns:1fr}
+.flow li+li:before{content:"↓";left:0;top:-28px}
+.case-page header.wrap,.resume header.wrap{flex-wrap:wrap;height:auto;gap:8px}
+}
+@media print{.resume header,.resume .actions,.resume footer{display:none}}
+
+
+/* Shared neutral palette and typography */
+@font-face{font-family:Aspekta;src:url(assets/aspekta-400.woff2);font-weight:400;font-display:swap}
+:root{--background:#fafafa;--foreground:#191919;--muted:#555;--accent:#191919;--border:#e5e5e5;--soft:#f2f2f2;font-family:Aspekta,Arial,sans-serif}
+.case-page h1,.resume h1{font-size:clamp(2.25rem,5vw,3.75rem);letter-spacing:-.035em;text-wrap:balance}
+.case-page h2,.resume h2{font-size:clamp(1.55rem,3vw,2rem);letter-spacing:-.025em}
+.case-page main a.project-cta{background:var(--foreground);color:var(--background)}
+:root[data-theme=dark]{--background:#151515;--foreground:#ededed;--muted:#bbb;--border:#303030;--accent:#ededed;--soft:#202020;color-scheme:dark}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){--background:#151515;--foreground:#ededed;--muted:#bbb;--border:#303030;--accent:#ededed;--soft:#202020;color-scheme:dark}
+}

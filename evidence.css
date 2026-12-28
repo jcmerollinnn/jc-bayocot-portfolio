@@ -1,0 +1,42 @@
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.hero .stage{height:clamp(295px,40svh,440px)}
+.hero .portrait{left:50%;height:82%;width:min(30vw,31svh);top:7%}
+.hero .portrait-caption{left:50%}
+.hero .hero-foot{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:20px;padding-top:24px;animation:none}
+.hero-foot h1{font:400 clamp(30px,3.6vw,56px)/1.06 var(--display);letter-spacing:-.055em}
+.hero .hero-foot p{font-size:clamp(17px,1.35vw,21px);line-height:1.4;margin:10px 0 0;max-width:54ch}
+.hero-foot .role-line{color:#52525b}
+.hero-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 20px}
+.hero-links a{font-size:17px;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px}
+.hero-links a:first-child{background:#222;color:white;padding:0 17px;border-radius:5px;text-decoration:none}
+.hero-links a:hover{text-decoration:underline}
+.research-note>*{min-width:0}
+.verify-demo select{width:100%;font:inherit;min-height:44px}
+.verify-demo .verify-result{line-height:1.4;font-size:18px}
+.verify-demo .check-row{gap:10px;flex-wrap:wrap}
+#verification{scroll-margin-top:90px}
+@media(max-width:970px){
+.hero .hero-foot{grid-template-columns:1fr;gap:12px}
+.hero-links{justify-content:flex-start}
+.hero .portrait{width:clamp(150px,48vw,230px)}
+.hero .stage{height:clamp(245px,34svh,350px)}
+.hero .roles-marquee{top:65%}
+.hero .hero-foot p{font-size:17px}
+.hero-links a{font-size:16px}
+}
+@media(max-width:540px){
+.hero-top.micro{font-size:10px;letter-spacing:0}
+.hero-links{gap:6px 16px}
+.hero-links a:first-child{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+}
+.motion-off .cursor{display:none}
+.hero .hero-foot h1{margin:0}
+.hero .hero-foot p{letter-spacing:0}
+.hero .hero-foot .role-line{color:#37373b;font-weight:600}
+.hero .portrait{animation:none}
+:where(a,button,select){scroll-margin-block:95px}
+@media(max-width:540px){.hero .roles-marquee{display:none}.hero .hero-name{top:30%}}

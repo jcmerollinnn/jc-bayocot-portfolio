@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Setmaker Case Study | Juan Carlos Bayocot</title>
+<meta property="og:image" content="https://www.lightreach.io/assets/jc-D1Cs4i-U.png"><meta property="og:image:alt" content="JC Bayocot">
 <meta name="description" content="How Juan Carlos Bayocot shipped clip-level QR access, customization, and feedback features for Setmaker and verified how admins review responses by set.">
 <link rel="canonical" href="https://bayocotjc.vercel.app/setmaker.html">
 <meta property="og:type" content="article">
@@ -44,7 +45,7 @@
   document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : systemTheme;
 </script>
 <link rel="stylesheet" href="style.css">
-</head>
+<link rel="stylesheet" href="case.css"></head>
 <body class="case-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
@@ -64,25 +65,16 @@
     </section>
     <section>
       <h2>What I shipped</h2>
-      <p>At Light Reach, I delivered clip-level QR access, customization, and feedback tools for Setmaker. I also shipped production fixes for interactive sets.</p>
-      <dl class="case-workflow">
-        <div>
-          <dt>Viewer</dt>
-          <dd>Scan a clip’s QR code and open that clip.</dd>
-        </div>
-        <div>
-          <dt>Admin</dt>
-          <dd>Open a set and review the responses associated with it.</dd>
-        </div>
-      </dl>
+      <p>At Light Reach, I delivered clip-level QR access, customization, and feedback tools for Setmaker. I worked directly with the client on how creators customize sets, ask questions and review reports. I also shipped production fixes for interactive sets.</p>
+      <figure class="flow"><figcaption>Workflow illustration · Mobile viewer to web admin</figcaption><ol><li><strong>01 / Scan</strong>A visitor scans a QR code for one clip within a set.</li><li><strong>02 / Respond</strong>The visitor watches the clip and answers the configured questions.</li><li><strong>03 / Report</strong>An admin opens the set to review its responses.</li></ol></figure>
     </section>
     <section>
       <h2>What I verified</h2>
-      <p>I checked that admins could review responses by set. This gave me a concrete way to verify the feedback workflow from the administrator’s side.</p>
+      <p>I checked that admins could review responses by set. The key distinction was scope. A visitor enters through a single clip, while an admin reviews feedback across the set.</p>
       <p>In a later test with a private draft, Setmaker generated a QR code for the clip. I decoded the code and confirmed that its link included the test clip’s ID. This check verified the link target. Viewer access and feedback submission are still open checks for this draft.</p>
     </section>
     <section>
-      <h2>Public sources</h2>
+      <h2>Delivery evidence</h2><p>My delivery records describe more than 25 customer-requested features and fixes, including clip-level QR access delivered in four days and a production defect resolved in 4 hours and 3 minutes. I supported releases validated by 360 regression tests; that is the release suite, not a count of tests I authored.</p><p>These figures describe delivery and validation, not measured customer adoption or revenue.</p></section><section><h2>Public sources</h2>
       <p>Light Reach’s case study covers the wider Setmaker engagement, including changes to the public experience and admin systems. My account here focuses on the clip access and feedback features I shipped and checked.</p>
       <ul>
         <li><a href="https://www.lightreach.io/work/setmaker">Light Reach’s Setmaker case study</a></li>
@@ -93,7 +85,7 @@
   <nav class="case-page-links" aria-label="Continue reading">
     <a href="https://setmaker.co/">Visit Setmaker</a>
     <a href="actionairy.html">Read the Actionairy case study</a>
-    <a href="services.html#inquiry">Discuss a web product feature</a>
+    <a class="project-cta" href="services.html#inquiry">Discuss a web product feature</a>
   </nav>
 </main>
 <footer class="wrap"><span>© Juan Carlos Bayocot</span><a href="cv.html">Engineering CV</a></footer>
