@@ -36,17 +36,15 @@ for (const sequence of sequences) {
   collage.append(row);
 }
 
-// Move the stack more slowly than the page without pinning it in place.
+// Let the page move naturally. Only the front postcard changes on scroll.
 const gallery = document.querySelector('#personal');
 const tools = gallery.querySelector('.deck-tools');
 const [grid, previous, next] = tools.querySelectorAll('button');
 const position = tools.querySelector('.position');
 const canStack = matchMedia('(min-height: 500px) and (prefers-reduced-motion: no-preference)');
 let allVisible = false;
-const stack = gallery.querySelector('.gallery');
-let step = 0;
-let lead = 0;
-let travel = 0;
+const dock = document.querySelector('.social.dock');
+let manual = false;
 let active = -1;
 let pending = false;
 
@@ -65,11 +63,19 @@ function showPostcard(index) {
 
 function syncDeck() {
   pending = false;
-  if (!step) return;
-  const distance = lead - gallery.getBoundingClientRect().top;
-  const progress = Math.max(0, Math.min(1, distance / (step * (photos.length - 1))));
-  stack.style.transform = 'translateY(' + (progress * travel) + 'px)';
-  showPostcard(Math.max(0, Math.min(photos.length - 1, Math.round(distance / step))));
+  // Keep the dock floating, moving it to the opposite edge only for a collision.
+  const viewport = document.documentElement.clientHeight;
+  const safeTop = viewport - parseFloat(getComputedStyle(dock).bottom) - dock.offsetHeight;
+  const controls = tools.getBoundingClientRect();
+  dock.classList.toggle('clear-tools', !tools.hidden &&
+    controls.bottom > safeTop - 12 && controls.top < viewport + 8);
+
+  if (!gallery.classList.contains('stacked')) return;
+  const rect = gallery.getBoundingClientRect();
+  if (rect.bottom <= 0 || rect.top >= viewport) manual = false;
+  if (manual || gallery.querySelector('figure:focus-within')) return;
+  const progress = (viewport * .62 - rect.top) / (viewport * 1.08);
+  showPostcard(Math.round(Math.max(0, Math.min(1, progress)) * (photos.length - 1)));
 }
 
 function layoutGallery() {
@@ -78,29 +84,23 @@ function layoutGallery() {
   tools.hidden = !canStack.matches;
   grid.textContent = stacked ? 'View all' : 'Stack photos';
   for (const item of [position, previous, next]) item.hidden = !stacked;
-  if (stacked) {
-    const height = stack.offsetHeight;
-    step = Math.round(height * .16);
-    lead = Math.round(height * .12);
-    travel = (photos.length - 1) * step - 2 * lead;
-    gallery.style.setProperty('--travel', travel + 'px');
-    gallery.style.scrollMarginTop = lead + 'px';
-    syncDeck();
-  } else {
-    stack.style.transform = '';
-    gallery.style.scrollMarginTop = '';
-    step = 0;
+  if (!stacked) {
+    manual = false;
     active = -1;
     photos.forEach(card => {
       card.inert = false;
       delete card.dataset.depth;
     });
   }
+  syncDeck();
 }
 
 function goToCard(index) {
-  if (!step || index < 0 || index >= photos.length) return;
-  window.scrollTo({top: scrollY + gallery.getBoundingClientRect().top - lead + index * step, behavior: 'smooth'});
+  if (index < 0 || index >= photos.length) return;
+  manual = true;
+  const focused = gallery.querySelector('figure:focus-within');
+  showPostcard(index);
+  if (focused) photos[index].querySelector('a').focus({ preventScroll: true });
 }
 
 grid.addEventListener('click', () => {
@@ -111,12 +111,12 @@ grid.addEventListener('click', () => {
 previous.addEventListener('click', () => goToCard(active - 1));
 next.addEventListener('click', () => goToCard(active + 1));
 gallery.addEventListener('keydown', event => {
-  if (!step || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  if (active < 0 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   goToCard(active + (event.key === 'ArrowLeft' ? -1 : 1));
 });
 window.addEventListener('scroll', () => {
-  if (step && !pending) {
+  if (!pending) {
     pending = true;
     requestAnimationFrame(syncDeck);
   }

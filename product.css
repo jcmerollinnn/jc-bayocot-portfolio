@@ -51,7 +51,9 @@
   .actionairy:is(:hover,:focus-visible){color:#ff66e3}
 }
 @media(min-width:901px) and (hover:hover){
-  .entry{grid-template-columns:38% 1fr auto;padding-block:40px}
+  .entry{grid-template-columns:38% 1fr auto;padding-block:40px;min-height:148px}
+  .entry .product{height:calc(100% - 22px);width:34%;right:12%;aspect-ratio:auto}
+  .entry .product img{width:auto;height:100%;max-width:100%}
   .entry:is(:hover,:focus-visible) .product{opacity:1;transform:translateY(-50%) scale(1)}
   .entry:is(:hover,:focus-visible)>div{opacity:0}
   .entry:is(:hover,:focus-visible) .product img{animation-name:frames}
@@ -69,8 +71,8 @@
   .entry>div:after{content:" ↗"}
   .founder-companion .identity{font-size:clamp(15px,4.6vw,22px)}
   .samples{max-width:380px;margin-inline:auto}
-  .entry .product{display:none;position:relative;inset:auto;transform:none;justify-self:center;width:min(100%,440px)}
-  .actionairy .product{width:min(44%,180px)}
+  .entry .product{display:none;position:relative;inset:auto;transform:none;justify-self:center;height:clamp(110px,19svh,160px);width:100%;aspect-ratio:auto}
+  .entry .product img{width:auto;max-width:100%}
   .project:has(input:checked) .product{display:grid;opacity:1}
   .project:has(input:checked) .product img{animation-name:frames}
 }
