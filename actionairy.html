@@ -44,8 +44,8 @@
   try { theme = localStorage.getItem("jc-portfolio-theme"); } catch {}
   document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : systemTheme;
 </script>
-<link rel="stylesheet" href="showcase.css">
-<link rel="stylesheet" href="product.css">
+<link rel="stylesheet" href="showcase.css?v=proof">
+<script defer src="screens.js"></script>
 </head>
 <body class="actionairy">
 <a class="skip" href="#main">Skip to content</a>
@@ -56,24 +56,31 @@
     <div>
       <div class="wordmark"><img src="assets/actionairy.svg" alt="">Actionairy</div>
       <h1 id="case-study">From repeated sources to a ranked shortlist</h1>
-      <p>I built Python components for Actionairy’s research pipeline. The tricky part was catching evidence we’d already seen, even when it came back in a later search.</p>
+      <p><b>The problem</b>The same source kept turning up in different searches. Counting it twice could make a weak lead look stronger.</p>
       <small><a rel="author" href="./">Juan Carlos Bayocot</a> · Founding Engineer · Light Reach</small>
     </div>
-    <figure><a class="samples" href="https://apps.apple.com/us/app/actionairy/id6748028096"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/76/0d/33/760d3312-9801-70b0-00ef-e36db65d37ca/actionairy-ios-04-engineering-1242x2688.png/300x650bb.webp" alt="Actionairy engineering screen" width="300" height="650"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5c/bf/ce/5cbfce59-5261-d706-a636-0c0f4ed0d02a/actionairy-ios-03-tasks-1242x2688.png/300x650bb.webp" alt="Actionairy tasks screen" width="300" height="650"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e9/c5/a0/e9c5a0e1-4b75-43b7-63e5-410f22f92c27/actionairy-ios-01-today-1242x2688.png/300x650bb.webp" alt="Actionairy today screen" width="300" height="650"></a><figcaption><a href="https://apps.apple.com/us/app/actionairy/id6748028096">Actionairy · App Store screenshots ↗</a></figcaption></figure>
+    <figure>
+        <div class="screens" tabindex="0" aria-label="Product screenshots">
+          <a href="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/76/0d/33/760d3312-9801-70b0-00ef-e36db65d37ca/actionairy-ios-04-engineering-1242x2688.png/300x650bb.webp" target="_blank" rel="noopener" aria-label="Enlarge engineering (new tab)"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/76/0d/33/760d3312-9801-70b0-00ef-e36db65d37ca/actionairy-ios-04-engineering-1242x2688.png/300x650bb.webp" alt="engineering"></a>
+          <a href="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5c/bf/ce/5cbfce59-5261-d706-a636-0c0f4ed0d02a/actionairy-ios-03-tasks-1242x2688.png/300x650bb.webp" target="_blank" rel="noopener" aria-label="Enlarge tasks (new tab)"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5c/bf/ce/5cbfce59-5261-d706-a636-0c0f4ed0d02a/actionairy-ios-03-tasks-1242x2688.png/300x650bb.webp" alt="tasks"></a>
+          <a href="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e9/c5/a0/e9c5a0e1-4b75-43b7-63e5-410f22f92c27/actionairy-ios-01-today-1242x2688.png/300x650bb.webp" target="_blank" rel="noopener" aria-label="Enlarge today (new tab)"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e9/c5/a0/e9c5a0e1-4b75-43b7-63e5-410f22f92c27/actionairy-ios-01-today-1242x2688.png/300x650bb.webp" alt="today"></a>
+        </div>
+        <figcaption><a href="https://apps.apple.com/us/app/actionairy/id6748028096">Public app · App Store ↗</a></figcaption>
+      </figure>
   </div>
-  <dl><div><dt>failure modes I reproduced</dt><dd>10+</dd></div><div><dt>of production testing</dt><dd>2 days</dd></div><div><dt>Signal/Crawl pipeline</dt><dd>Python</dd></div></dl>
-  <section><h2>What got through the filter?</h2><div>
-<p>One source appearing in multiple searches could make an opportunity look better supported than it was. I compared incoming records against saved evidence before ranking them.</p>
-<ol><li><b>Collect</b>Gather results with SerpAPI and page content with Firecrawl.</li>
-<li><b>Compare</b>Normalize each record, check earlier runs and drop repeats.</li>
-<li><b>Rank</b>Classify the remaining evidence by relevance and return distinct opportunities for a person to review.</li></ol>
-</div></section>
-<section><h2>Did the agent save the task?</h2><div>
-<p>I also worked with the founder on voice capture, onboarding and API integrations. The founder led the overall architecture. My workflow tests followed tasks from extraction to storage and into the intended repository.</p>
-<p>My test records cover more than ten failure modes in two days, including tasks that didn’t persist and tasks routed to the wrong repository.</p>
-<a href="agent-workflow-verification.html">Read my engineering note ↗</a></div></section>
-<section><h2>See the product</h2><div><p>The public screenshots show the app. The pipeline sketch and test findings are my account of the engineering work.</p>
-<a href="https://apps.apple.com/app/actionairy/id6748028096">App Store screenshots ↗</a> · <a href="https://www.lightreach.io/actionairy/">Light Reach overview ↗</a></div></section>
+  <div class="story">
+    <section>
+      <h2>What I built</h2>
+      <p>I built Python components that compare new research with earlier runs before ranking it.</p>
+      <ol><li>Collect results with SerpAPI and Firecrawl.</li><li>Normalize records and remove repeats.</li><li>Rank distinct opportunities for review.</li></ol>
+    </section>
+    <section>
+      <h2>Results</h2>
+      <p class="outcome">Reviewers got a shortlist without repeat evidence.</p>
+      <p>In separate production tests, I reproduced <strong>10+ failure modes in two days</strong>, including missing tasks and tasks saved to the wrong repository.</p>
+    </section>
+  </div>
+  <aside><a href="agent-workflow-verification.html">How I checked task delivery ↗</a><a href="https://www.lightreach.io/actionairy/">Light Reach product overview ↗</a></aside>
 </article>
   <nav class="case-page-links" aria-label="Continue reading">
     <a href="https://www.actionairy.com/">Visit Actionairy</a>

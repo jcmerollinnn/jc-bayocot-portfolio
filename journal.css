@@ -226,7 +226,7 @@ header a:hover,.cover a:hover:not(.primary){color:white;text-decoration:underlin
 }
 #experience{align-self:center}
 .job{display:flex;align-items:center;gap:16px}
-.job+.job{margin-top:28px}
+.job+.job{margin-top:24px}
 .job small{margin-left:auto;white-space:nowrap}
 .job h3{font-size:19px;letter-spacing:-.02em}
 .job h3 a,.job abbr{text-decoration:none}
@@ -237,7 +237,7 @@ header a:hover,.cover a:hover:not(.primary){color:white;text-decoration:underlin
 .badge.organization img{object-fit:contain}
 .portrait{border-radius:50%;width:90px;height:90px}
 @media(max-width:760px){
- .job{gap:10px}
+ .job{gap:12px}
 }
 /* Keep the last links and keyboard targets clear of the floating bar. */
 html{
@@ -248,7 +248,7 @@ html{
 footer{padding-bottom:var(--dock-space)}
 #contact{
   display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:36px;border-top:1px solid var(--line);
-  padding:clamp(48px,7vw,88px) 0 34px
+  padding:clamp(32px,5vw,64px) 0 24px
 }
 #contact .email{margin:0;text-decoration-thickness:1px;text-underline-offset:.19em}
 .social.dock{
@@ -301,3 +301,10 @@ footer{padding-bottom:var(--dock-space)}
 .social.dock.clear-tools{transform:translate(-50%,calc(-100dvh + 100% + var(--dock-gap) + max(14px,env(safe-area-inset-top))))}
 
 .dock.clear-tools a:after{bottom:auto;top:calc(100% + 13px)}
+
+.job small,.deck-tools .position{font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+  #about{gap:24px;padding-block:24px}
+  #contact{padding:24px 0 16px}
+  footer{padding-top:16px}
+}

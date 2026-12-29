@@ -40,8 +40,8 @@
   try { theme = localStorage.getItem("jc-portfolio-theme"); } catch {}
   document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : systemTheme;
 </script>
-<link rel="stylesheet" href="showcase.css">
-<link rel="stylesheet" href="product.css">
+<link rel="stylesheet" href="showcase.css?v=proof">
+<script defer src="screens.js"></script>
 </head>
 <body class="founder-companion">
 <a class="skip" href="#main">Skip to content</a>
@@ -52,20 +52,35 @@
     <div>
       <div class="wordmark"><i></i>founder<span>companion</span></div>
       <h1 id="case-study">A decision journal for founders</h1>
-      <p>I built Founder Companion to remember why I chose a next step and what happened when I tried it.</p>
+      <p><b>The problem</b>I could remember what I decided, but I kept losing the evidence behind the decision.</p>
       <small><a rel="author" href="./">Juan Carlos Bayocot</a> · Independent prototype</small>
     </div>
-    <figure><div class="fc-character-wrap" aria-hidden="true"><div class="fc-character-shadow"></div><div class="fc-character"><span class="fc-leaf left"></span><span class="fc-leaf right"></span><div class="fc-eyes"><span class="fc-eye"></span><span class="fc-eye"></span></div><div class="fc-mouth"></div><span class="fc-cheek left"></span><span class="fc-cheek right"></span></div></div><figcaption>Founder Companion · Web prototype artwork</figcaption></figure>
+    <figure>
+        <div class="screens" tabindex="0" aria-label="Product screenshots">
+          <a href="assets/screens/founder-0.png" target="_blank" rel="noopener" aria-label="Enlarge Idle (new tab)"><img src="assets/screens/founder-0.png" alt="Idle"></a>
+          <a href="assets/screens/founder-1.png" target="_blank" rel="noopener" aria-label="Enlarge Listening (new tab)"><img src="assets/screens/founder-1.png" alt="Listening"></a>
+          <a href="assets/screens/founder-2.png" target="_blank" rel="noopener" aria-label="Enlarge Thinking (new tab)"><img src="assets/screens/founder-2.png" alt="Thinking"></a>
+        </div>
+        <figcaption>Web prototype · Preview states</figcaption>
+      </figure>
   </div>
-  <dl><div><dt>automated tests passed</dt><dd>7 / 7</dd></div><div><dt>portfolio dry run</dt><dd>1</dd></div><div><dt>native Mac verification</dt><dd>Open</dd></div></dl>
-  <section><h2>From a note to a decision</h2><div><p>I save a note with its source. Local rules suggest a next step that I can approve or defer. The journal only closes an action once I’ve written down the result.</p></div></section>
-<section id="local-test"><h2>Portfolio dry run</h2><div>
-<small>December 17, 2026 · Local backend test</small>
-<p>I used my <a href="actionairy.html">Actionairy</a> and <a href="setmaker.html">Setmaker</a> case studies as context in a disposable copy of the journal.</p>
-<ol><li><b>Reference linked</b>I checked that the recommendation pointed back to the portfolio evidence and approved the action.</li>
-<li><b>Completion blocked</b>I tried to finish without a result. The journal kept the action open.</li>
-<li><b>Result saved</b>I supplied a labeled dry-run outcome. The journal stored it with the completed action.</li></ol></div></section>
-<section><h2>What remains open</h2><div><p>All seven automated tests passed on December 18, 2026. The signed macOS build compiled but quit on launch in the test environment. The native workflow still needs verification.</p><p>The dry run used a simulated result. It tested the journal’s behavior and tells me nothing about customer demand.</p></div></section>
+  <div class="story">
+    <section>
+      <h2>What I built</h2>
+      <p>I built a journal that keeps each decision linked to its source and its outcome.</p>
+      <ol><li>Attach evidence to a recommendation.</li><li>Approve or defer the next step.</li><li>Require a written result before closing it.</li></ol>
+    </section>
+    <section id="local-test">
+      <h2>Results</h2>
+      <p class="outcome">The journal rejected an empty result.</p>
+      <p>In my portfolio dry run, the backend saved the action once I added a simulated outcome. <strong>All 7 automated tests passed.</strong> The Mac app quit on launch, so desktop verification remains open.</p>
+    </section>
+  </div>
+  <details><summary>Dry run and original test · December 2026</summary>
+    <p>On December 17, I used <a href="actionairy.html">Actionairy</a> and <a href="setmaker.html">Setmaker</a> as context in a disposable journal. I verified the evidence link and tested completion. I reran the automated tests on December 18.</p>
+    <pre><code>check(!j.transition(.completed,note:" "),"acceptance is not outcome")</code></pre>
+    <small>Swift test · Reject completion with a blank note</small>
+  </details>
 </article>
   <nav class="case-page-links" aria-label="Continue reading">
     <a href="./#work">See selected work</a>

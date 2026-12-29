@@ -64,7 +64,8 @@
   .play:focus-within{outline:2px solid var(--rust)}
   .play input:not(:checked)~span:last-child,.play input:checked+span{display:none}
   .entry .identity{opacity:1}
-  .entry .plain,.entry .outbound{display:none}
+  .entry .outbound{display:none}
+  .entry .plain{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .entry h3{height:28px}
   .entry{grid-template-columns:1fr;padding-block:22px;gap:12px}
   .entry>div{grid-column:1;color:var(--gray);font-size:15px}
