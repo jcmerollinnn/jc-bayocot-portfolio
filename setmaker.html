@@ -44,7 +44,7 @@
   try { theme = localStorage.getItem("jc-portfolio-theme"); } catch {}
   document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : systemTheme;
 </script>
-<link rel="stylesheet" href="showcase.css?v=proof">
+<link rel="stylesheet" href="showcase.css?v=gallery">
 <script defer src="screens.js"></script>
 </head>
 <body class="setmaker">
@@ -60,10 +60,10 @@
       <small><a rel="author" href="./">Juan Carlos Bayocot</a> · Founding Engineer · Light Reach</small>
     </div>
     <figure>
-        <div class="screens" tabindex="0" aria-label="Product screenshots">
-          <a href="assets/screens/setmaker-0.jpg" target="_blank" rel="noopener" aria-label="Enlarge Setmaker home (new tab)"><img src="assets/screens/setmaker-0.jpg" alt="Setmaker home"></a>
-          <a href="assets/screens/setmaker-1.jpg" target="_blank" rel="noopener" aria-label="Enlarge Published sets (new tab)"><img src="assets/screens/setmaker-1.jpg" alt="Published sets"></a>
-          <a href="assets/screens/setmaker-2.jpg" target="_blank" rel="noopener" aria-label="Enlarge Introduction to Setmaker (new tab)"><img src="assets/screens/setmaker-2.jpg" alt="Introduction to Setmaker"></a>
+        <div class="screens" role="region" tabindex="0" aria-label="Product screenshots">
+          <a href="assets/screens/setmaker-0.jpg" target="_blank" rel="noopener" aria-label="Enlarge Setmaker home (new tab)"><img src="assets/screens/setmaker-0.jpg" alt="Setmaker home" width="980" height="640" decoding="async"></a>
+          <a href="assets/screens/setmaker-1.jpg" target="_blank" rel="noopener" aria-label="Enlarge Published sets (new tab)"><img src="assets/screens/setmaker-1.jpg" alt="Published sets" width="980" height="640" decoding="async"></a>
+          <a href="assets/screens/setmaker-2.jpg" target="_blank" rel="noopener" aria-label="Enlarge Introduction to Setmaker (new tab)"><img src="assets/screens/setmaker-2.jpg" alt="Introduction to Setmaker" width="980" height="640" decoding="async"></a>
         </div>
         <figcaption><a href="https://setmaker.co/sets/an-introduction-to-setmaker">Public viewer · Open the set ↗</a></figcaption>
       </figure>

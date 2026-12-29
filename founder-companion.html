@@ -40,7 +40,7 @@
   try { theme = localStorage.getItem("jc-portfolio-theme"); } catch {}
   document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : systemTheme;
 </script>
-<link rel="stylesheet" href="showcase.css?v=proof">
+<link rel="stylesheet" href="showcase.css?v=gallery">
 <script defer src="screens.js"></script>
 </head>
 <body class="founder-companion">
@@ -56,10 +56,10 @@
       <small><a rel="author" href="./">Juan Carlos Bayocot</a> · Independent prototype</small>
     </div>
     <figure>
-        <div class="screens" tabindex="0" aria-label="Product screenshots">
-          <a href="assets/screens/founder-0.png" target="_blank" rel="noopener" aria-label="Enlarge Idle (new tab)"><img src="assets/screens/founder-0.png" alt="Idle"></a>
-          <a href="assets/screens/founder-1.png" target="_blank" rel="noopener" aria-label="Enlarge Listening (new tab)"><img src="assets/screens/founder-1.png" alt="Listening"></a>
-          <a href="assets/screens/founder-2.png" target="_blank" rel="noopener" aria-label="Enlarge Thinking (new tab)"><img src="assets/screens/founder-2.png" alt="Thinking"></a>
+        <div class="screens" role="region" tabindex="0" aria-label="Product screenshots">
+          <a href="assets/screens/founder-0.png" target="_blank" rel="noopener" aria-label="Enlarge Idle (new tab)"><img src="assets/screens/founder-0.png" alt="Idle" width="662" height="474" decoding="async"></a>
+          <a href="assets/screens/founder-1.png" target="_blank" rel="noopener" aria-label="Enlarge Listening (new tab)"><img src="assets/screens/founder-1.png" alt="Listening" width="662" height="474" decoding="async"></a>
+          <a href="assets/screens/founder-2.png" target="_blank" rel="noopener" aria-label="Enlarge Thinking (new tab)"><img src="assets/screens/founder-2.png" alt="Thinking" width="662" height="474" decoding="async"></a>
         </div>
         <figcaption>Web prototype · Preview states</figcaption>
       </figure>

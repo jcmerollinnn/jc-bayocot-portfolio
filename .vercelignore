@@ -11,3 +11,6 @@ build.mjs
 .env*
 .vercel
 .git
+
+new-study.mjs
+AGENTS.md

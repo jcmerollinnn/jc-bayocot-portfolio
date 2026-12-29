@@ -4,14 +4,13 @@ const photos = [...document.querySelectorAll('.sheet figure')];
 const collage = document.querySelector('.collage');
 // Additional photographs from JC’s public Unsplash portfolio.
 const sources = [
-  ...photos.map(card => card.querySelector('img').src),
-  "https://images.unsplash.com/photo-1700408194697-bbb84bc2ce0e?auto=format&fit=crop&w=800&q=78",
-  "https://images.unsplash.com/photo-1700408194900-801f26396f68?auto=format&fit=crop&w=800&q=78",
-  "https://images.unsplash.com/photo-1663686837667-3537fbace30b?auto=format&fit=crop&w=800&q=78",
-  "https://images.unsplash.com/photo-1659367527460-92759bf33263?auto=format&fit=crop&w=800&q=78",
-  "https://images.unsplash.com/photo-1659367938294-b464bd562581?auto=format&fit=crop&w=800&q=78",
-  "https://images.unsplash.com/photo-1659367683105-858b2ab610ca?auto=format&fit=crop&w=800&q=78",
-  "https://images.unsplash.com/photo-1659367243995-c1457554907a?auto=format&fit=crop&w=800&q=78"
+  "https://images.unsplash.com/photo-1700408194697-bbb84bc2ce0e?auto=format&fit=crop&w=480&q=62",
+  "https://images.unsplash.com/photo-1700408194900-801f26396f68?auto=format&fit=crop&w=480&q=62",
+  "https://images.unsplash.com/photo-1663686837667-3537fbace30b?auto=format&fit=crop&w=480&q=62",
+  "https://images.unsplash.com/photo-1659367527460-92759bf33263?auto=format&fit=crop&w=480&q=62",
+  "https://images.unsplash.com/photo-1659367938294-b464bd562581?auto=format&fit=crop&w=480&q=62",
+  "https://images.unsplash.com/photo-1659367683105-858b2ab610ca?auto=format&fit=crop&w=480&q=62",
+  "https://images.unsplash.com/photo-1659367243995-c1457554907a?auto=format&fit=crop&w=480&q=62"
 ];
 const sequences = [
   [0, 2, 1, 3],
@@ -24,16 +23,28 @@ for (const sequence of sequences) {
   row.className = 'film-row';
   for (const index of sequence) {
     const frame = document.createElement('div');
-    const image = new Image();
-    image.src = sources[index];
+    // Match the postcard's density choice so both views reuse one download.
+    const card = photos[index];
+    const image = card ? card.querySelector('img').cloneNode() : new Image();
+    if (!card) image.src = sources[index - photos.length];
+    image.loading = index === sequence[0] ? 'eager' : 'lazy';
+    image.fetchPriority = index === sequence[0] ? 'auto' : 'low';
     image.decoding = 'async';
     image.alt = '';
-    image.loading = 'eager';
     frame.append(image);
     row.append(frame);
   }
   row.append(...Array.from(row.children, frame => frame.cloneNode(true)));
   collage.append(row);
+}
+
+// Freeze the timeline offscreen and resume at the same frame on return.
+const cover = document.querySelector('.cover');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    cover.classList.toggle('offscreen', !entry.isIntersecting);
+  }, {rootMargin: '100px'});
+  observer.observe(cover);
 }
 
 // Let the page move naturally. Only the front postcard changes on scroll.
@@ -65,14 +76,19 @@ function syncDeck() {
   pending = false;
   // Keep the dock floating, moving it to the opposite edge only for a collision.
   const viewport = document.documentElement.clientHeight;
+  const rect = gallery.getBoundingClientRect();
+  if (rect.bottom <= 0 || rect.top >= viewport) {
+    manual = false;
+    dock.classList.remove('clear-tools');
+    return;
+  }
   const safeTop = viewport - parseFloat(getComputedStyle(dock).bottom) - dock.offsetHeight;
   const controls = tools.getBoundingClientRect();
   dock.classList.toggle('clear-tools', !tools.hidden &&
     controls.bottom > safeTop - 12 && controls.top < viewport + 8);
 
   if (!gallery.classList.contains('stacked')) return;
-  const rect = gallery.getBoundingClientRect();
-  if (rect.bottom <= 0 || rect.top >= viewport) manual = false;
+
   if (manual || gallery.querySelector('figure:focus-within')) return;
   const progress = (viewport * .62 - rect.top) / (viewport * 1.08);
   showPostcard(Math.round(Math.max(0, Math.min(1, progress)) * (photos.length - 1)));
@@ -84,6 +100,7 @@ function layoutGallery() {
   tools.hidden = !canStack.matches;
   grid.textContent = stacked ? 'View all' : 'Stack photos';
   for (const item of [position, previous, next]) item.hidden = !stacked;
+  if (stacked && active < 0) showPostcard(0);
   if (!stacked) {
     manual = false;
     active = -1;

@@ -79,13 +79,17 @@
 }
 @media(prefers-reduced-motion:no-preference){
   .identity,.plain,.entry>div{transition:opacity .2s}
-  .product{transition:opacity .24s,transform .4s}
+  .product{transition:opacity .2s ease-out,transform .36s cubic-bezier(.2,.75,.24,1)}
   .product img{animation-duration:4.5s;animation-iteration-count:infinite;animation-timing-function:linear}
   .product img:nth-child(2){animation-delay:-3s}
   .product img:nth-child(3){animation-delay:-1.5s}
   @keyframes frames{
-    0%,25%{opacity:1}
-    33.333%,91.666%{opacity:0}
+    0%,23.333%{opacity:1}
+    33.333%,90%{opacity:0}
     100%{opacity:1}
   }
+}
+@media(max-width:760px){
+  /* Leave room for the floating dock below an expanded preview. */
+  #work:has(.play input:checked){min-height:100svh;padding-bottom:var(--dock-space)}
 }

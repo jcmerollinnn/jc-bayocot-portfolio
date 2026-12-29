@@ -1,23 +1,18 @@
 # Juan Carlos Bayocot portfolio
 
-The site serves static HTML, CSS, and JavaScript. React mounts quick navigation and the small robot pet as interactive islands. The CV remains static and supports printing and saving as PDF.
+Static HTML, CSS and browser JavaScript. No package installation or site build is needed.
+Run `python3 -m http.server 4618 --bind 127.0.0.1` from this directory and open http://127.0.0.1:4618/.
+Vercel serves the root. Keep secrets and private material outside it.
+The retired React, Three.js and Tailwind build is recoverable from commit 788ee7c.
 
-## Development
+## Add a case study
 
-Run `npm ci`, then `npm run build` from this directory after editing `src/`. Tailwind generates `assets/ui.css`; esbuild bundles `assets/ui.js`. The generated assets are committed, so Vercel serves the site without an install or build step. Serve this directory with a static HTTP server for local preview.
+1. From the repo root, run `node new-study.mjs --blank > ../study.json` with an unused draft filename. Only the authoring helper requires Node.
+2. Fill in the draft. Use a lowercase hyphenated slug, short summary for Selected work, headline, your role, problem, work, concrete steps, verified result and HTTPS source. For each screenshot enter a path under `assets/screens/` and a descriptive caption. Use three approved images with matching aspect ratios. Explain which screens are public references or prototypes. Never publish private screenshots or invented results.
+3. Run `node new-study.mjs ../study.json` once. This creates an HTML page, adds the homepage preview and structured reference, and updates sitemap.xml locally. It refuses to overwrite an existing page.
+4. Edit the resulting HTML directly. Add source notes and limitations. Customize the .study-SLUG palette in showcase.css and the homepage identity in product.css. Check the CV and services page if the work affects them.
+5. Compare desktop, tablet and phone screenshots, test the preview, keyboard navigation, reduced motion, gallery and source links. Check the diff before publishing. The helper never pushes or submits URLs.
 
-Button, Card, Badge, Dialog, and Command are shadcn/ui source components. See THIRD_PARTY_NOTICES.md for provenance and licensing. The shared palette, keyboard focus behavior, reduced-motion support, and responsive layouts are customized for this portfolio.
+## Attribution
 
-The homepage leads with the bio, selected engineering contributions, and a concise Signal/Crawl summary. Public product visuals are labeled as context. Quick navigation is available through Explore or Ctrl/Cmd+K, with arrow-key selection, Enter, and Escape support. An original pixel robot walks along the viewport's bottom edge, reacts to click/tap or keyboard activation, and can be paused or hidden. It starts stationary for reduced-motion preferences. This decorative companion uses no chat service and sends no visitor input.
-
-Public logo sources: Actionairy uses https://www.actionairy.com/favicon.svg and Setmaker uses https://setmaker.co/img/icon-logo.png. Local copies preserve their original colors. Signal/Crawl uses a pipeline icon because it is a contribution within Actionairy. Actionairy store links match the links on https://www.lightreach.io/: App Store app ID 6748028096 and Google Play package com.actionairy.app.
-
-The editorial layout uses warm surfaces, a serif surname accent, a static contribution index, and project rows that stack on mobile. Persistent navigation shows the current section and reading progress. Anchor destinations include an offset for the header. Skills are grouped by application, data/API, and delivery work.
-
-## Updating the site
-
-- Update the work section in index.html when adding case studies. Keep the problem, your role, a technical decision, and a supported outcome together. Use public or approved visuals and link to their source.
-- Add independent projects and technical notes under Independent experiments and writing in index.html. Link to the public project, source, or article once it exists.
-- Update cv.html when a portfolio change affects the CV.
-- Review desktop and mobile layouts, links, and both themes. Deploy to the verified Vercel project as a preview and review it before approving a production release.
-- Keep `.env*`, `.vercel/`, credentials, and private client material out of Git. Vercel project linkage is local-only. Production promotion requires explicit approval.
+Actionairy uses https://www.actionairy.com/favicon.svg and public App Store images (6748028096). Setmaker uses https://setmaker.co/img/icon-logo.png. Keep public product visuals labeled as context. Retain THIRD_PARTY_NOTICES.md for the earlier design and font licenses under assets/.

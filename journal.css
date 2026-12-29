@@ -87,7 +87,7 @@ footer{font-size:14px;padding:25px 0}
 }
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  @keyframes arrive{from{transform:translateY(14px);opacity:.55}to{transform:none;opacity:1}}
+  @keyframes arrive{from{transform:translateY(12px)}to{transform:none}}
   @keyframes open-page{
     from{opacity:0;translate:0 12px}
     to{opacity:1;translate:0 0}
@@ -207,6 +207,7 @@ header{position:absolute;inset:0 0 auto;z-index:2;color:white}
   .film-row:nth-child(2){animation-direction:reverse;animation-duration:196s;animation-delay:-9s}
   .film-row:nth-child(3){animation-duration:128s;animation-delay:-19s}
   .roles{animation:change-role 15.75s ease-in-out infinite}
+  .cover.offscreen :is(.film-row,.roles){animation-play-state:paused;will-change:auto}
 }
 .cover h1{font-size:clamp(90px,12.5vw,196px);margin-bottom:24px}
 .role{overflow:hidden;height:1.35em}

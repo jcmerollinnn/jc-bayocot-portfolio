@@ -96,3 +96,15 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;padding:16px;back
   .case-page-links{display:grid;justify-items:start;gap:16px}
   .project-cta{width:100%;text-align:center}
 }
+/* Reserve the toolbar while the deferred gallery script loads. */
+@media (scripting:enabled){
+  .screens:not(:has(+ .controls)){margin-bottom:60px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .controls button{transition:transform .16s ease-out,background-color .2s}
+}
+/* Default palette for new studies until a project palette is supplied. */
+.study{--paper:#fafafa;--text:#191919;--panel:#eee;--print:#191919;--accent:#84351f;--face:Aspekta,sans-serif}
+@media(prefers-color-scheme:dark){
+  .study{--paper:#151515;--text:#ededed;--panel:#242424;--print:#ededed;--accent:#ee9379}
+}
