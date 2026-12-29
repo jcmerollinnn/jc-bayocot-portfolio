@@ -1,0 +1,75 @@
+@font-face{font-family:Aspekta;src:url(assets/aspekta-400.woff2);font-display:swap}
+@font-face{font-family:Aspekta;src:url(assets/aspekta-500.woff2);font-weight:500 800;font-display:swap}
+@font-face{font-family:Plex;src:url(assets/plex.ttf);font-display:swap}
+@font-face{font-family:Overused;src:url(assets/overused-400.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:auto;width:min(1160px,88%);background:var(--paper);color:var(--text);font:17px/1.55 Aspekta,sans-serif;--rule:color-mix(in srgb,currentColor 20%,transparent)}
+.actionairy{--paper:#fffafd;--text:#210017;--panel:#ff66e3;--print:#210017;--accent:#981577;--face:Aspekta,sans-serif}
+.setmaker{--paper:#121214;--text:#fafafa;--panel:#191c20;--print:white;--accent:#4efeb4;--face:Overused,sans-serif}
+.founder-companion{--paper:#fffcf0;--text:#282726;--panel:#e5eacf;--print:#28351f;--accent:#4c662b;--face:Georgia,serif}
+:root[data-theme=dark] .actionairy{--paper:#180f16;--text:#fffafd;--accent:#ff87e9}
+:root[data-theme=dark] .founder-companion{--paper:#20231c;--text:#fffcf0;--accent:#c1d49b}
+.skip{position:absolute;top:-80px}
+.skip:focus{top:0;background:var(--paper)}
+a{color:inherit;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+header,footer,nav,.wordmark{display:flex;align-items:center;gap:clamp(14px,3vw,32px)}
+header,footer{justify-content:space-between;padding-block:28px;font-size:15px}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline}
+header>a{font-size:20px;font-weight:500;letter-spacing:-.04em}
+.hero,section{display:grid;align-items:center;grid-template-columns:1.15fr 1fr;gap:5%}
+.hero{padding:clamp(24px,4vw,60px);background:var(--panel);color:var(--print)}
+.wordmark{gap:6px;font:500 18px var(--face);letter-spacing:-.06em}
+.actionairy img{width:34px;margin-left:-10px}
+.setmaker img{width:132px;margin-left:-12px}
+.founder-companion .wordmark{gap:0;font:800 18px system-ui;letter-spacing:-.065em}
+.wordmark span{font-weight:500}
+.wordmark i{display:flex;align-items:center;justify-content:center;gap:4px;background:#bfd197;border-radius:45% 45% 40% 40%;width:30px;height:27px;margin-right:8px}
+.wordmark i::before,.wordmark i::after{content:"";width:4px;height:7px;background:#183c32;border-radius:4px}
+h1,h2,dd,blockquote{font:400 clamp(38px,5vw,72px)/1.04 var(--face);letter-spacing:-.045em;margin:0;text-wrap:balance}
+h1{margin:36px 0 20px}
+.actionairy h1{font-size:clamp(31px,4vw,56px);letter-spacing:-.04em}
+p{margin:0 0 1em}
+small,cite,figcaption,footer{font:400 14px/1.5 Aspekta,sans-serif}
+figure,dl,dd{margin:0}
+figure{text-align:center}
+figure svg{display:block;width:100%;margin:0 auto 16px;max-width:430px}
+.actionairy figcaption{font-family:Plex,monospace;font-size:12px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:42px 0}
+dl div{display:flex;flex-direction:column-reverse;justify-content:end;gap:8px}
+dd{font-size:clamp(32px,4vw,52px);color:var(--accent)}
+dt{font-size:16px}
+section{align-items:start;grid-template-columns:34% 1fr;border-top:1px solid var(--rule);padding:clamp(35px,5vw,70px) 0}
+h2{font-size:clamp(26px,2.8vw,38px);line-height:1.15}
+section>div{max-width:62ch}
+section a{color:var(--accent)}
+ol{margin:24px 0;padding:0;list-style:none;counter-reset:steps}
+li{counter-increment:steps;position:relative;padding:14px 0 14px 48px;border-top:1px solid var(--rule)}
+li:before{content:counter(steps,decimal-leading-zero);position:absolute;left:0;color:var(--accent);font-family:var(--face)}
+b{display:block;font-weight:500}
+blockquote{font-size:clamp(25px,2.6vw,36px);line-height:1.18;letter-spacing:-.025em}
+cite,section small{display:block;margin:18px 0 28px}
+.case-page-links{border-block:1px solid var(--rule);padding:28px 0;flex-wrap:wrap;font-size:16px}
+.project-cta{margin-left:auto;background:var(--accent);color:var(--paper);padding:12px 18px;text-decoration:none}
+.project-cta:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.fc-character,.fc-eye{animation:none}}
+@media(max-width:800px){
+  .hero,section{grid-template-columns:1fr;gap:24px}
+  figure svg{max-width:280px}
+  .fc-character-wrap{height:185px}
+  .project-cta{margin:0}
+  header,footer{font-size:14px}
+  header>a{font-size:17px}
+  dl{gap:12px;padding:26px 0}
+  dt{font-size:14px}
+  dd{font-size:clamp(22px,5vw,32px)}
+  dl div{justify-content:flex-end}
+  .actionairy h1{font-size:clamp(27px,7vw,42px)}
+}
+@media(max-width:390px){
+  header{flex-wrap:wrap}
+  .founder-companion .wordmark{font-size:19px}
+  .hero{padding:18px}
+  .actionairy h1{font-size:25px}
+}

@@ -17,7 +17,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "@id": "https://bayocotjc.vercel.app/actionairy.html#case-study",
-  "headline": "Turning web research into ranked opportunities",
+  "headline": "From repeated sources to a ranked shortlist",
   "description": "How Juan Carlos Bayocot helped build Actionairy’s Python research pipeline at Light Reach, from evidence collection and deduplication to ranking and task checks.",
   "mainEntityOfPage": "https://bayocotjc.vercel.app/actionairy.html",
   "author": {
@@ -44,50 +44,37 @@
   try { theme = localStorage.getItem("jc-portfolio-theme"); } catch {}
   document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : systemTheme;
 </script>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="case.css"></head>
-<body class="case-page">
+<link rel="stylesheet" href="showcase.css">
+<link rel="stylesheet" href="product.css">
+</head>
+<body class="actionairy">
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap">
-  <a class="brand" href="./">JC Bayocot</a>
-  <nav aria-label="Main"><a href="./#work">Selected work</a><a href="./#contact">Contact</a></nav>
-</header>
-<main class="wrap" id="main">
-  <article aria-labelledby="case-study">
-    <div class="case-page-intro">
-      <p>Actionairy at <a href="https://www.lightreach.io/about">Light Reach</a></p>
-      <h1 id="case-study">Turning web research into ranked opportunities</h1>
-      <p>By <a rel="author" href="./">Juan Carlos Bayocot</a></p>
+<header><a href="./">JC Bayocot</a><nav><a href="./#work">← Selected work</a><a href="./#contact">Contact</a></nav></header>
+<main id="main">
+<article aria-labelledby="case-study">
+  <div class="hero">
+    <div>
+      <div class="wordmark"><img src="assets/actionairy.svg" alt="">Actionairy</div>
+      <h1 id="case-study">From repeated sources to a ranked shortlist</h1>
+      <p>I built Python components for Actionairy’s research pipeline. The tricky part was catching evidence we’d already seen, even when it came back in a later search.</p>
+      <small><a rel="author" href="./">Juan Carlos Bayocot</a> · Founding Engineer · Light Reach</small>
     </div>
-    <section>
-      <h2>The problem</h2>
-      <p>Research runs can surface the same sources or evidence again and again. Actionairy needed to turn results from search and web pages into a list a team could review and prioritize.</p>
-    </section>
-    <section>
-      <h2>What I built</h2>
-      <p>At Light Reach, I built and tested Python components in the Signal/Crawl research pipeline. I contributed to three stages of the workflow.</p>
-      <ol>
-        <li><strong>Collect.</strong> Use SerpAPI and Firecrawl to gather evidence from search results and web pages.</li>
-        <li><strong>Deduplicate.</strong> Normalize incoming records so the pipeline can compare them with evidence saved during previous runs. Filter repeats before ranking.</li>
-        <li><strong>Rank.</strong> Classify the remaining evidence for relevance, then rank distinct opportunities for human review.</li>
-      </ol>
-    </section>
-    <section>
-      <h2>How research and task delivery fit together</h2>
-<p>This diagram separates two paths through Actionairy. The founder led the broader architecture. I built Python components in the first path and contributed integrations and workflow tests in the second.</p><figure class="flow"><figcaption>Research path · Components I built and tested</figcaption><ol><li><strong>01 / Sources</strong>SerpAPI search results and pages collected with Firecrawl.</li><li><strong>02 / Python pipeline</strong>Normalize, compare with saved evidence, classify and rank.</li><li><strong>03 / Review</strong>A team reviews distinct opportunities through API or command-line workflows.</li></ol></figure><figure class="flow"><figcaption>Task path · Product context and checks</figcaption><ol><li><strong>01 / Capture</strong>Voice input and onboarding give the AI workflow context.</li><li><strong>02 / Backend</strong>Extract a task, save it and route it to the intended repository.</li><li><strong>03 / Execution</strong>Check the destination and verify what the agent completed.</li></ol></figure></section>
-<section><h2>What I tested in the product</h2>
-      <p>I worked with the founder on onboarding, interactive voice capture demos and API integrations. With asynchronous work, an accepted request leaves an open question. What did the agent actually finish? For the task workflow, I tested whether a task stayed saved after creation and whether it reached the intended repository.</p>
-      <p><a href="https://apps.apple.com/app/actionairy/id6748028096">See the public product screenshots on the App Store</a></p>
-    </section>
-    <section>
-      <h2>Testing and delivery evidence</h2><p>In two days of production workflow testing, I identified and reproduced more than 10 failure modes involving extraction, task persistence, diagnosis, repository routing and execution. This figure comes from my own project records, not a claim of measured customer impact.</p><p>Try the <a href="./#verification">interactive outcome check</a> or <a href="agent-workflow-verification.html">read my engineering note on verifying outcomes</a>.</p></section><section><h2>Public sources</h2>
-      <p>Light Reach describes how Actionairy keeps sources, research transcripts, and open questions visible. The App Store screenshots show the public app. The pipeline and task tests above are my firsthand account of the work I contributed.</p>
-      <ul>
-        <li><a href="https://www.lightreach.io/actionairy/">Light Reach’s Actionairy product overview</a></li>
-        <li><a href="https://www.lightreach.io/about">Light Reach team page and my bio</a></li>
-      </ul>
-    </section>
-  </article>
+    <figure><a class="samples" href="https://apps.apple.com/us/app/actionairy/id6748028096"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/76/0d/33/760d3312-9801-70b0-00ef-e36db65d37ca/actionairy-ios-04-engineering-1242x2688.png/300x650bb.webp" alt="Actionairy engineering screen" width="300" height="650"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5c/bf/ce/5cbfce59-5261-d706-a636-0c0f4ed0d02a/actionairy-ios-03-tasks-1242x2688.png/300x650bb.webp" alt="Actionairy tasks screen" width="300" height="650"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e9/c5/a0/e9c5a0e1-4b75-43b7-63e5-410f22f92c27/actionairy-ios-01-today-1242x2688.png/300x650bb.webp" alt="Actionairy today screen" width="300" height="650"></a><figcaption><a href="https://apps.apple.com/us/app/actionairy/id6748028096">Actionairy · App Store screenshots ↗</a></figcaption></figure>
+  </div>
+  <dl><div><dt>failure modes I reproduced</dt><dd>10+</dd></div><div><dt>of production testing</dt><dd>2 days</dd></div><div><dt>Signal/Crawl pipeline</dt><dd>Python</dd></div></dl>
+  <section><h2>What got through the filter?</h2><div>
+<p>One source appearing in multiple searches could make an opportunity look better supported than it was. I compared incoming records against saved evidence before ranking them.</p>
+<ol><li><b>Collect</b>Gather results with SerpAPI and page content with Firecrawl.</li>
+<li><b>Compare</b>Normalize each record, check earlier runs and drop repeats.</li>
+<li><b>Rank</b>Classify the remaining evidence by relevance and return distinct opportunities for a person to review.</li></ol>
+</div></section>
+<section><h2>Did the agent save the task?</h2><div>
+<p>I also worked with the founder on voice capture, onboarding and API integrations. The founder led the overall architecture. My workflow tests followed tasks from extraction to storage and into the intended repository.</p>
+<p>My test records cover more than ten failure modes in two days, including tasks that didn’t persist and tasks routed to the wrong repository.</p>
+<a href="agent-workflow-verification.html">Read my engineering note ↗</a></div></section>
+<section><h2>See the product</h2><div><p>The public screenshots show the app. The pipeline sketch and test findings are my account of the engineering work.</p>
+<a href="https://apps.apple.com/app/actionairy/id6748028096">App Store screenshots ↗</a> · <a href="https://www.lightreach.io/actionairy/">Light Reach overview ↗</a></div></section>
+</article>
   <nav class="case-page-links" aria-label="Continue reading">
     <a href="https://www.actionairy.com/">Visit Actionairy</a>
     <a href="setmaker.html">Read the Setmaker case study</a>

@@ -36,7 +36,7 @@ h2{font:500 clamp(34px,3.5vw,50px)/1.13 Aspekta,Arial,sans-serif;letter-spacing:
 .section-head{margin-bottom:34px;align-items:baseline}
 .entry{display:grid;grid-template-columns:38% 1fr auto;align-items:center;border-top:1px solid var(--line);padding:30px 0;gap:10px}
 .entry h3{font-size:clamp(23px,2.25vw,32px);letter-spacing:-.025em;font-weight:500}
-.entry svg{transform:rotate(-45deg);width:30px;height:30px}
+.entry .outbound{transform:rotate(-45deg);width:30px;height:30px}
 .split{grid-template-columns:1fr 1fr;align-items:start}
 .split h2,#contact h2{margin-top:23px}
 #verification{display:grid;grid-template-columns:1fr auto;gap:18px 32px;align-items:center}
@@ -62,7 +62,6 @@ select{width:100%;font:inherit;color:inherit;background:var(--paper);padding:10p
 details{padding:24px 0}
 summary{cursor:pointer;font-size:20px}
 .email{display:inline-block;font-size:clamp(22px,3vw,36px);margin:18px 0}
-.social{gap:16px 28px;flex-wrap:wrap;margin-top:26px}
 footer{font-size:14px;padding:25px 0}
 @media(max-width:940px){
   body{--page:90%}
@@ -77,13 +76,12 @@ footer{font-size:14px;padding:25px 0}
   h1{font-size:min(23vw,110px);margin:0 0 16px}
   .split p{font-size:16px;margin:18px 0}
   .actions{margin:22px 0 16px;flex-wrap:wrap;gap:14px 18px}
-
   .chapter{padding:35px 0}
   .section-head{margin-bottom:22px;flex-wrap:wrap;gap:14px;font-size:14px}
   #verification{grid-template-columns:1fr}
   .entry{grid-template-columns:1fr 26px;padding:20px 0;gap:6px}
   .entry div{grid-column:1/-1}
-  .entry svg{grid-area:1/2}
+  .entry .outbound{grid-area:1/2}
   .sheet{grid-template-columns:repeat(2,1fr);gap:20px 12px}
   .sheet figcaption{font-size:13px}
 }
@@ -95,14 +93,13 @@ footer{font-size:14px;padding:25px 0}
     .entry,.chapter .section-head,.split>div,.note-links{animation:arrive ease-out both;animation-timeline:view();animation-range:entry 0% entry 95%}
     .entry:focus-visible,.chapter div:focus-within{animation:none}
   }
-  .sheet img,.entry svg{transition:transform .25s}
+  .sheet img,.entry .outbound{transition:transform .25s}
   #personal:not(.stacked) .sheet a:hover img{transform:translateY(-4px)}
-  .entry:hover svg{transform:translate(3px,-3px) rotate(-45deg)}
+  .entry:hover .outbound{transform:translate(3px,-3px) rotate(-45deg)}
 }
 @media(prefers-color-scheme:dark){
   :root{--paper:#151515;--ink:#ededed;--rust:#ee9379;--gray:#a3a3a3;--line:#303030;--panel:#202020;color-scheme:dark}
 }
-
 /* Ordinary photo grid until the scroll controls are ready. */
 .deck-tools:not([hidden]){
   display:flex;align-items:center;gap:6px;margin:32px auto 0;max-width:500px
@@ -118,7 +115,7 @@ footer{font-size:14px;padding:25px 0}
 .deck-tools button:nth-of-type(2) svg{transform:rotate(180deg)}
 .stacked{height:calc(100svh + var(--travel));padding:0}
 .stacked .gallery{
-  position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center
+  height:100svh;display:flex;flex-direction:column;justify-content:center
 }
 .stacked .section-head{margin-bottom:clamp(24px,5svh,52px)}
 .stacked .sheet{
@@ -131,7 +128,7 @@ footer{font-size:14px;padding:25px 0}
   box-shadow:0 5px 18px #0002;transform-origin:50% 75%;
   pointer-events:none;opacity:0;z-index:0;
   transform:translateY(-18%) rotate(-10deg) scale(.9);
-  transition:transform .65s cubic-bezier(.19,1,.22,1),opacity .35s ease,z-index 0s .32s
+  transition:transform .42s cubic-bezier(.19,1,.22,1),opacity .23s ease,z-index 0s .2s
 }
 .stacked .sheet figure[data-depth="0"]{
   opacity:1;z-index:3;transform:rotate(-1deg);pointer-events:auto;transition-delay:0s
@@ -152,15 +149,12 @@ footer{font-size:14px;padding:25px 0}
   .stacked .sheet{width:min(89%,51svh)}
 }
 @media(prefers-reduced-motion:no-preference){
-
 }
 .deck-tools [hidden]{display:none}
 #personal:not(.stacked) .gallery{display:flex;flex-direction:column}
 #personal:not(.stacked) .sheet{order:1}
 #personal:not(.stacked) .deck-tools{margin:0 0 20px}
 .stacked .sheet figure:not([data-depth="0"]) figcaption{opacity:0}
-
-
 /* Full-bleed photography cover */
 header,main>section:not(.cover),footer{width:var(--page);margin-inline:auto}
 header{position:absolute;inset:0 0 auto;z-index:2;color:white}
@@ -196,8 +190,8 @@ header{position:absolute;inset:0 0 auto;z-index:2;color:white}
   100%{transform:translateY(-75%)}
 }
 @media(prefers-reduced-motion:no-preference){
-  .film-row{animation:film-drift 112s linear infinite}
-  .film-row:nth-child(2){animation-direction:reverse;animation-duration:98s;animation-delay:-9s}
+  .film-row{will-change:transform;animation:film-drift 112s linear infinite}
+  .film-row:nth-child(2){animation-direction:reverse;animation-duration:196s;animation-delay:-9s}
   .film-row:nth-child(3){animation-duration:128s;animation-delay:-19s}
   .roles{animation:change-role 15.75s ease-in-out infinite}
 }
@@ -216,4 +210,75 @@ header a:hover,.cover a:hover:not(.primary){color:white;text-decoration:underlin
   .cover h1{font-size:min(23vw,130px);margin-bottom:20px}
   .cover .intro{font-size:15px}
   .cover .actions{margin-top:28px}
+}
+#experience{align-self:center}
+.job{display:flex;align-items:center;gap:16px}
+.job+.job{margin-top:28px}
+.job small{margin-left:auto;white-space:nowrap}
+.job h3{font-size:19px;letter-spacing:-.02em}
+.job h3 a,.job abbr{text-decoration:none}
+.job h3 a:hover{text-decoration:underline}
+.job div span{color:var(--gray);font-size:15px}
+.badge{width:48px;height:48px;flex:none;display:grid;place-items:center;background:var(--panel);border-radius:14px}
+.portrait{border-radius:50%;width:90px;height:90px}
+@media(max-width:760px){
+ .job{gap:10px}
+}
+/* Keep the last links and keyboard targets clear of the floating bar. */
+html{
+  --dock-gap:calc(clamp(16px,2.5vh,24px) + env(safe-area-inset-bottom,0px));
+  --dock-space:calc(76px + var(--dock-gap));
+  scroll-padding-bottom:var(--dock-space)
+}
+footer{padding-bottom:var(--dock-space)}
+#contact{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:36px;border-top:1px solid var(--line);
+  padding:clamp(48px,7vw,88px) 0 34px
+}
+#contact .email{margin:0;text-decoration-thickness:1px;text-underline-offset:.19em}
+.social.dock{
+  position:fixed;z-index:10;left:50%;bottom:var(--dock-gap);transform:translateX(-50%);
+  --surface:#ffffffde;--edge:#1717171a;--hover:#1919190f;
+  display:flex;align-items:center;justify-content:center;gap:clamp(0px,1vw,8px);
+  width:fit-content;max-width:calc(100vw - 24px);padding:7px 12px;border-radius:99px;
+  background:var(--surface);border:1px solid var(--edge);
+  box-shadow:0 8px 24px #0000000d,0 2px 5px #00000006,inset 0 1px #ffffff12;
+  backdrop-filter:blur(18px);isolation:isolate
+}
+.dock a{
+  display:grid;place-items:center;position:relative;width:44px;flex:none;height:44px;
+  color:var(--gray);text-decoration:none;border-radius:50%
+}
+.dock .signature{
+  font:italic 34px/1 Instrument,serif;letter-spacing:-.09em;padding-right:4px;
+  color:var(--ink);margin-right:14px
+}
+.signature:before{content:"";position:absolute;right:-9px;width:1px;height:22px;background:var(--edge)}
+.dock a:is(:hover,:focus-visible){background:var(--hover);color:var(--ink)}
+.dock a:after{
+  content:attr(data-label);position:absolute;bottom:calc(100% + 13px);
+  background:var(--ink);color:var(--paper);font:13px/1.4 Aspekta,sans-serif;
+  letter-spacing:0;white-space:nowrap;padding:5px 10px;border-radius:7px;
+  opacity:0;transform:translateY(4px);pointer-events:none
+}
+.dock a:first-child:after{left:0}
+.dock a:last-child:after{right:0}
+.dock a:is(:hover,:focus-visible):after{opacity:1;transform:none}
+@media(prefers-color-scheme:dark){
+  .social.dock{--surface:#242426e6;--edge:#ffffff1c;--hover:#ffffff10}
+}
+@media(max-width:490px){
+  .social.dock{padding:5px;gap:0}
+  .dock a{width:min(44px,12vw)}
+  .dock .signature{margin-right:10px;font-size:29px}
+  .signature:before{right:-5px}
+}
+@media(max-width:380px){
+  .social.dock{width:100%}
+  .dock a{flex:1 1 0}
+  .dock svg{width:19px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .dock a,.dock svg,.dock a:after{transition:transform .22s ease,opacity .18s,color .2s,background .2s}
+  .dock a:is(:hover,:focus-visible) svg{transform:translateY(-2px) scale(1.12)}
 }

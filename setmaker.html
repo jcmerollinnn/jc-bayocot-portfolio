@@ -17,7 +17,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "@id": "https://bayocotjc.vercel.app/setmaker.html#case-study",
-  "headline": "QR access and feedback for interactive video",
+  "headline": "One QR code, one clip",
   "description": "How Juan Carlos Bayocot shipped clip-level QR access, customization, and feedback features for Setmaker and verified how admins review responses by set.",
   "mainEntityOfPage": "https://bayocotjc.vercel.app/setmaker.html",
   "author": {
@@ -44,44 +44,35 @@
   try { theme = localStorage.getItem("jc-portfolio-theme"); } catch {}
   document.documentElement.dataset.theme = theme === "light" || theme === "dark" ? theme : systemTheme;
 </script>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="case.css"></head>
-<body class="case-page">
+<link rel="stylesheet" href="showcase.css">
+<link rel="stylesheet" href="product.css">
+</head>
+<body class="setmaker">
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap">
-  <a class="brand" href="./">JC Bayocot</a>
-  <nav aria-label="Main"><a href="./#work">Selected work</a><a href="./#contact">Contact</a></nav>
-</header>
-<main class="wrap" id="main">
-  <article aria-labelledby="case-study">
-    <div class="case-page-intro">
-      <p>Setmaker at <a href="https://www.lightreach.io/about">Light Reach</a></p>
-      <h1 id="case-study">QR access and feedback for interactive video</h1>
-      <p>By <a rel="author" href="./">Juan Carlos Bayocot</a></p>
+<header><a href="./">JC Bayocot</a><nav><a href="./#work">← Selected work</a><a href="./#contact">Contact</a></nav></header>
+<main id="main">
+<article aria-labelledby="case-study">
+  <div class="hero">
+    <div>
+      <div class="wordmark"><img src="assets/setmaker-wordmark-dark.svg" alt="Setmaker"></div>
+      <h1 id="case-study">One QR code, one clip</h1>
+      <p>I shipped clip-specific QR links and feedback tools. Visitors could open a clip directly, while admins could review responses across the whole set.</p>
+      <small><a rel="author" href="./">Juan Carlos Bayocot</a> · Founding Engineer · Light Reach</small>
     </div>
-    <section>
-      <h2>The problem</h2>
-      <p>A visitor needs to get from a QR code to a specific clip. The people running the experience need to see feedback in the context of the set it came from.</p>
-    </section>
-    <section>
-      <h2>What I shipped</h2>
-      <p>At Light Reach, I delivered clip-level QR access, customization, and feedback tools for Setmaker. I worked directly with the client on how creators customize sets, ask questions and review reports. I also shipped production fixes for interactive sets.</p>
-      <figure class="flow"><figcaption>Workflow illustration · Mobile viewer to web admin</figcaption><ol><li><strong>01 / Scan</strong>A visitor scans a QR code for one clip within a set.</li><li><strong>02 / Respond</strong>The visitor watches the clip and answers the configured questions.</li><li><strong>03 / Report</strong>An admin opens the set to review its responses.</li></ol></figure>
-    </section>
-    <section>
-      <h2>What I verified</h2>
-      <p>I checked that admins could review responses by set. The key distinction was scope. A visitor enters through a single clip, while an admin reviews feedback across the set.</p>
-      <p>In a later test with a private draft, Setmaker generated a QR code for the clip. I decoded the code and confirmed that its link included the test clip’s ID. This check verified the link target. Viewer access and feedback submission are still open checks for this draft.</p>
-    </section>
-    <section>
-      <h2>Delivery evidence</h2><p>My delivery records describe more than 25 customer-requested features and fixes, including clip-level QR access delivered in four days and a production defect resolved in 4 hours and 3 minutes. I supported releases validated by 360 regression tests; that is the release suite, not a count of tests I authored.</p><p>These figures describe delivery and validation, not measured customer adoption or revenue.</p></section><section><h2>Public sources</h2>
-      <p>Light Reach’s case study covers the wider Setmaker engagement, including changes to the public experience and admin systems. My account here focuses on the clip access and feedback features I shipped and checked.</p>
-      <ul>
-        <li><a href="https://www.lightreach.io/work/setmaker">Light Reach’s Setmaker case study</a></li>
-        <li><a href="https://setmaker.co/">Explore published experiences on Setmaker</a></li>
-      </ul>
-    </section>
-  </article>
+    <figure><a class="samples" href="https://setmaker.co/"><img src="https://s3.ap-southeast-1.amazonaws.com/setmaker-sg/uploads/jwkh8u8DpzmXcwrpjiUUD1.png" alt="An Introduction to Setmaker"></a><figcaption><a href="https://setmaker.co/">Setmaker · Public introduction artwork ↗</a></figcaption></figure>
+  </div>
+  <dl><div><dt>to ship clip-level QR access</dt><dd>4 days</dd></div><div><dt>client-requested features and fixes</dt><dd>25+</dd></div><div><dt>tests in the release suite</dt><dd>360</dd></div></dl>
+  <section><h2>What the client needed</h2><div>
+<blockquote>“We had demand from cultural institutions, but the public experience was not ready for those buyers until the story and controls caught up.”</blockquote>
+<cite>Rupert, Setmaker · <a href="https://www.lightreach.io/">Light Reach customer story ↗</a></cite>
+<p>That was the wider team’s brief. I worked directly with the client on how creators customize sets, ask questions and read reports.</p></div></section>
+<section><h2>Two views of the same experience</h2><div>
+<ol><li><b>Visitor</b>Scan a code to open the intended clip and answer its questions.</li>
+<li><b>Admin</b>Open the parent set to review responses across clips.</li></ol>
+<p>I checked that admins could review feedback by set. In a separate private draft test, I decoded a generated QR code and confirmed the link contained the correct clip ID. Opening the clip and submitting feedback on that draft remain unverified.</p></div></section>
+<section><h2>Release notes</h2><div><p>My delivery records include a production issue I resolved in 4 hours and 3 minutes. The 360 regression tests covered the team’s release suite. I contributed to the release and did not write all 360 tests.</p>
+<a href="https://www.lightreach.io/work/setmaker">Light Reach’s Setmaker case study ↗</a></div></section>
+</article>
   <nav class="case-page-links" aria-label="Continue reading">
     <a href="https://setmaker.co/">Visit Setmaker</a>
     <a href="actionairy.html">Read the Actionairy case study</a>
