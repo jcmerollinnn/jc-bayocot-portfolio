@@ -1,6 +1,61 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>When an AI workflow says it succeeded | JC Bayocot</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Did the agent save the task? | JC Bayocot</title>
 <meta property="og:image" content="https://www.lightreach.io/assets/jc-D1Cs4i-U.png"><meta property="og:image:alt" content="JC Bayocot">
 <meta property="og:url" content="https://bayocotjc.vercel.app/agent-workflow-verification.html">
 <meta property="og:description" content="JC Bayocot's engineering note on verifying persisted tasks, repository identity and ambiguous AI workflow outcomes.">
-<meta property="og:title" content="When an AI workflow says it succeeded | JC Bayocot">
-<meta property="og:type" content="article"><meta name="description" content="JC Bayocot's engineering note on verifying persisted tasks, repository identity and ambiguous AI workflow outcomes."><link rel="canonical" href="https://bayocotjc.vercel.app/agent-workflow-verification.html"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="case.css"></head><body class="case-page"><a class="skip" href="#main">Skip to content</a><header class="wrap"><a class="brand" href="./">JC Bayocot</a><nav><a href="./#work">Selected work</a><a href="./#contact">Contact</a></nav></header><main class="wrap" id="main"><article><div class="case-page-intro"><p>Engineering note</p><h1>When an AI workflow says it succeeded</h1><p>By JC Bayocot</p></div><section><h2>Success is not always the outcome</h2><p>While testing Actionairy, I checked whether created tasks remained saved and whether they reached the intended repository. A workflow can appear successful while the underlying state differs from what the user intended. That distinction matters once an AI system starts acting on external services.</p></section><section><h2>Define what should be true</h2><p>Imagine a workflow that creates a task in a specific repository. The expected result is not merely a successful response. The task must exist, be associated with the intended repository and contain the required information. These checks can be written before the action runs.</p><ol><li>Read the task back from the destination system.</li><li>Compare its identity and repository with the original intent.</li><li>Distinguish a missing result from an ambiguous response.</li><li>Before retrying, check whether the original action already took effect.</li></ol></section><section><h2>What the checks cannot prove</h2><p>A missing task is not necessarily a permanent failure: an external service may be eventually consistent. A retry can create a duplicate unless the operation supports idempotency or a stable identity. So verification should distinguish confirmed success, confirmed mismatch and unresolved state rather than treating every uncertainty as a failure.</p><p>The example here is illustrative. It is not a benchmark or a claim that Actionairy implemented this complete verification design.</p></section><section><h2>One request, two tasks</h2><p>Suppose a worker saves a task but times out before acknowledging it. A second attempt can save another copy. Looking up only the newest task would hide the duplicate. Instead, count records with the same request key, compare the repository and check the required fields. A lone task with a missing title needs a repair, while two matching tasks need reconciliation.</p><p><a href="actionairy.html">Read the Actionairy case study</a> or <a href="./#verification">try the sample outcome check</a>.</p></section></article></main><footer class="wrap"><span>© JC Bayocot</span><a href="./">Portfolio</a></footer></body></html>
+<meta property="og:title" content="Did the agent save the task? | JC Bayocot">
+<meta property="og:type" content="article"><meta name="description" content="JC Bayocot's engineering note on verifying persisted tasks, repository identity and ambiguous AI workflow outcomes."><link rel="canonical" href="https://bayocotjc.vercel.app/agent-workflow-verification.html"><link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="verification.css">
+<script type="module" src="verification.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="./">JC Bayocot</a><nav><a href="./#work">← Selected work</a><a href="./#contact">Contact</a></nav></header>
+<main id="main">
+  <p class="byline">Engineering note &nbsp; / &nbsp; Python · FastAPI · SQLite</p>
+  <h1>Did the agent <em>save the task?</em></h1>
+  <p class="intro">An agent asks a tool to create a task. If the response times out, should the agent try again?</p>
+  <section aria-label="Task verification experiment" class="experiment">
+    <form>
+      <label>Simulated fault
+        <select name="scenario">
+          <option value="timeout">Timeout after saving</option>
+          <option value="wrong">Wrong repository</option>
+          <option value="partial">Missing title</option>
+          <option value="missing">No visible task</option>
+          <option value="delayed">Delayed visibility</option>
+          <option value="ok">No fault</option>
+        </select>
+      </label>
+      <label>Task title<input name="title" required maxlength="80" value="Review onboarding" autocomplete="off"></label>
+      <label>Repository<select name="repo"><option>web</option><option>api</option></select></label>
+      <button>Run check</button>
+    </form>
+    <p class="hint">Use sample text only. Each run uses two temporary databases. No AI model or external task service is called.</p>
+    <p id="status" role="status"></p>
+    <div id="evidence" hidden>
+      <div class="comparison">
+        <section id="blind"><h2>Retry on timeout</h2></section>
+        <section id="checked"><h2>Read back first</h2></section>
+      </div>
+      <details><summary>Inspect execution trace</summary><pre tabindex="0" aria-label="API response"></pre></details>
+    </div>
+    <noscript>Enable JavaScript to run the experiment, or download the Python project below.</noscript>
+  </section>
+  <article>
+    <section>
+      <h2>Why I built this</h2>
+      <p>At Light Reach, I tested whether <a href="actionairy.html">Actionairy</a> tasks stayed saved and reached the intended repository. I built this separate experiment to show why I check the destination before trusting a tool response.</p>
+    </section>
+    <section>
+      <h2>What counts as success?</h2>
+      <p>I look up the request key and require exactly one row with the expected repository and title. If the first read is empty, I check once more. Two empty reads leave the outcome unresolved.</p>
+    </section>
+    <section>
+      <h2>Where it stops</h2>
+      <p>The faults and timing are controlled. The writes and reads are real. A production service also needs a unique request key enforced at write time so concurrent workers can’t both create the same task.</p>
+    </section>
+  </article>
+  <footer><a href="assets/task-verifier.zip" download>Download Python code &amp; tests ↓</a><a href="./#verification">Back to portfolio ↗</a></footer>
+</main>
+</body>
+</html>

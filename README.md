@@ -16,3 +16,13 @@ The retired React, Three.js and Tailwind build is recoverable from commit 788ee7
 ## Attribution
 
 Actionairy uses https://www.actionairy.com/favicon.svg and public App Store images (6748028096). Setmaker uses https://setmaker.co/img/icon-logo.png. Keep public product visuals labeled as context. Retain THIRD_PARTY_NOTICES.md for the earlier design and font licenses under assets/.
+
+## Task verification experiment
+
+See [VERIFIER.md](VERIFIER.md) for setup, failure modes and tests. A static server alone cannot run the API. After installing the development requirements, serve the private preview from the repository root with
+
+    python -c 'from api.verify import app; from fastapi.staticfiles import StaticFiles; import uvicorn; app.mount("/", StaticFiles(directory=".", html=True)); uvicorn.run(app,host="127.0.0.1",port=4620)'
+
+Open http://127.0.0.1:4620/agent-workflow-verification.html. Refresh the public Python source download after code changes with
+
+    python -c 'from zipfile import ZipFile,ZIP_DEFLATED; z=ZipFile("assets/task-verifier.zip","w",ZIP_DEFLATED); [z.write(p) for p in "api/verify.py tests/test_verify.py requirements.txt requirements-dev.txt VERIFIER.md".split()]; z.close()'

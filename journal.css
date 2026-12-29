@@ -12,8 +12,8 @@ a:hover,button:hover{color:var(--rust)}
 :focus-visible{outline:2px solid var(--rust);outline-offset:5px}
 .skip{position:absolute;top:-120px}
 .skip:focus{top:0;background:var(--paper)}
-header,nav,.mark,.actions,.section-head,.social,footer,.primary,.check-row{display:flex;align-items:center}
-header,footer,.section-head,.check-row{justify-content:space-between}
+header,nav,.mark,.actions,.section-head,.social,footer,.primary{display:flex;align-items:center}
+header,footer,.section-head{justify-content:space-between}
 header{height:88px;font-size:15px}
 header a,.entry,.primary{text-decoration:none}
 .mark{font-size:20px;font-weight:500;letter-spacing:-.03em}
@@ -41,15 +41,7 @@ h2{font:500 clamp(34px,3.5vw,50px)/1.13 Aspekta,Arial,sans-serif;letter-spacing:
 .split h2,#contact h2{margin-top:23px}
 #verification{display:grid;grid-template-columns:1fr auto;gap:18px 32px;align-items:center}
 #verification p{color:var(--gray);margin-top:12px}
-.example{grid-column:1/-1;padding:0}
-.example summary{font-size:16px;width:fit-content}
-.verify-demo{max-width:540px;margin-top:22px;background:var(--panel);padding:clamp(18px,3vw,40px);min-width:0}
-.verify-demo label{font-size:20px}
-.verify-demo p,.check-row{font-size:15px}
-.verify-demo p{margin:12px 0}
-select{width:100%;font:inherit;color:inherit;background:var(--paper);padding:10px;border:1px solid var(--gray);margin-bottom:12px}
-.check-row{padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.verify-result{margin:16px 0;font-weight:500}
+
 .sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 18px}
 .sheet img{aspect-ratio:3/4}
 .sheet figcaption{font-size:14px;margin-top:9px}

@@ -54,7 +54,6 @@
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="journal.css?v=photo-tuning">
 <link rel="stylesheet" href="product.css?v=photo-tuning">
-<script type="module" src="verification.js"></script>
 <script type="module" src="journal.js?v=photo-tuning"></script>
 </head>
 <body id="home">
@@ -121,26 +120,9 @@
 <section class="chapter" id="verification">
   <div>
   <h2>Did the agent save the task?</h2>
-  <p>A successful API response can still leave a task in the wrong repository.</p>
+  <p>Run a task through two retry strategies and inspect what SQLite saved.</p>
   </div>
-  <div class="note-links"><a href="agent-workflow-verification.html">Read the note ↗</a></div>
-  <details class="example"><summary>Try the interactive example</summary>
-  <div class="verify-demo">
-<label for="scenario">Create “Review onboarding” in the web repository</label>
-<p>Request key: job-17 · HTTP 202 Accepted</p>
-<select aria-label="Simulated task state" id="scenario">
-<option value="ok">One matching task</option>
-<option value="wrong">Wrong repository</option>
-<option value="missing">Task not visible yet</option>
-<option value="duplicate">Duplicate after retry</option>
-<option value="partial">Missing title</option>
-</select>
-<div class="check-row"><span>Tasks with this key</span><span data-check="count">1</span></div>
-<div class="check-row"><span>Repository</span><span data-check="destination">web</span></div>
-<div class="check-row"><span>Title</span><span data-check="title">Matches</span></div>
-<div class="verify-result" data-check="verdict" role="status"></div>
-<small>Simulation only. No live tasks are created.</small>
-</div></details>
+  <div class="note-links"><a href="agent-workflow-verification.html">Run the experiment ↗</a></div>
 </section>
 <section class="chapter" id="personal" aria-label="Street photography">
   <div class="gallery">
