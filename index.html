@@ -54,8 +54,9 @@
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="journal.css?v=photo-tuning">
 <link rel="stylesheet" href="product.css?v=photo-tuning">
-<script type="module" src="journal.js?v=photo-tuning"></script>
+<script type="module" src="wall.js"></script>
 <script defer src="blue-hour.js"></script>
+<link rel="stylesheet" href="wall.css">
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -82,7 +83,24 @@
     <p class="intro">Metro Manila · Open to remote work</p>
     <div class="actions"><a class="primary" href="#work">Selected work</a><a class="download" href="JC-Bayocot-Resume.pdf" download>Résumé</a></div>
   </div>
-  <div class="collage" aria-hidden="true"></div>
+  <div id="personal" aria-label="Through my lens" role="region">
+  <div id="wall"></div>
+  <div id="spot" aria-hidden="true" hidden><img alt=""><div><small></small><strong></strong></div></div>
+  </div>
+  <dialog id="viewer" aria-labelledby="photo-title">
+    <div class="detail">
+      <div class="browse"><button aria-label="Previous"></button><button aria-label="Next"></button></div>
+      <small id="genre"></small><h2 id="photo-title" aria-live="polite"></h2>
+      <div class="print">
+        <div class="tools"><button aria-label="Like" aria-pressed="false"></button><button aria-label="Save" aria-pressed="false"></button></div>
+        <div class="photo-frame"><img alt=""></div>
+        <div class="tools"><button aria-label="Share"></button><a aria-label="Download" target="_blank" rel="noopener"></a><button aria-label="Close" autofocus></button></div>
+      </div>
+      <small id="credit"></small>
+      <div class="links"><a target="_blank" rel="noopener">View on Unsplash</a><a>Inquire</a></div>
+      <output role="status"></output>
+    </div>
+  </dialog>
 </section>
 <section class="chapter" id="work">
   <div class="section-head"><h2>Selected work</h2><a href="services.html">Services ↗</a></div>
@@ -124,24 +142,6 @@
   <p>Run a task through two retry strategies and inspect what SQLite saved.</p>
   </div>
   <div class="note-links"><a href="agent-workflow-verification.html">Run the experiment ↗</a></div>
-</section>
-<section class="chapter" id="personal" aria-label="Street photography">
-  <div class="gallery">
-  <div class="section-head"><h2>Street photography</h2><a href="https://unsplash.com/@jcmerollin">Unsplash ↗</a></div>
-  <div class="sheet"><figure><a href="https://unsplash.com/photos/a-group-of-people-walking-up-a-flight-of-stairs-FvwL03aITzg" target="_blank" rel="noopener"><img alt="People walking up stairs on Session Road, Baguio" decoding="async" height="1333" loading="lazy" src="https://images.unsplash.com/photo-1700408194610-e62da2f85b52?auto=format&amp;fit=crop&amp;w=640&amp;q=76" srcset="https://images.unsplash.com/photo-1700408194610-e62da2f85b52?auto=format&amp;fit=crop&amp;w=1000&amp;q=78 2x" width="1000"/></a><figcaption>Session Road, Baguio</figcaption></figure>
-<figure><a href="https://unsplash.com/photos/a-spiral-staircase-in-a-building-with-a-clock-on-it-P-NuT6WAMqQ" target="_blank" rel="noopener"><img alt="Spiral staircase in a building with a clock" decoding="async" height="1333" loading="lazy" src="https://images.unsplash.com/photo-1700408589261-4dcba8347a46?auto=format&amp;fit=crop&amp;w=640&amp;q=76" srcset="https://images.unsplash.com/photo-1700408589261-4dcba8347a46?auto=format&amp;fit=crop&amp;w=1000&amp;q=78 2x" width="1000"/></a><figcaption>Spiral staircase</figcaption></figure>
-<figure><a href="https://unsplash.com/photos/brown-and-blue-concrete-building-rom3-2NBWxU" target="_blank" rel="noopener"><img alt="Brown and blue concrete building" decoding="async" height="1333" loading="lazy" src="https://images.unsplash.com/photo-1593054116975-c86734f8affc?auto=format&amp;fit=crop&amp;w=640&amp;q=76" srcset="https://images.unsplash.com/photo-1593054116975-c86734f8affc?auto=format&amp;fit=crop&amp;w=1000&amp;q=78 2x" width="1000"/></a><figcaption>Urban geometry</figcaption></figure>
-<figure><a href="https://unsplash.com/photos/golden-gate-bridge-san-francisco-california-4iB1VOl3yPo" target="_blank" rel="noopener"><img alt="Golden Gate Bridge, San Francisco" decoding="async" height="1333" loading="lazy" src="https://images.unsplash.com/photo-1629938955766-49f66d30253d?auto=format&amp;fit=crop&amp;w=640&amp;q=76" srcset="https://images.unsplash.com/photo-1629938955766-49f66d30253d?auto=format&amp;fit=crop&amp;w=1000&amp;q=78 2x" width="1000"/></a><figcaption>Golden Gate Bridge</figcaption></figure>
-<figure><a href="https://unsplash.com/photos/a-man-riding-a-skateboard-down-a-set-of-stairs-8000spjeHKw" target="_blank" rel="noopener"><img alt="A man riding a skateboard down stairs" decoding="async" height="1333" loading="lazy" src="https://images.unsplash.com/photo-1700408194785-9fd3c3882099?auto=format&amp;fit=crop&amp;w=640&amp;q=76" srcset="https://images.unsplash.com/photo-1700408194785-9fd3c3882099?auto=format&amp;fit=crop&amp;w=1000&amp;q=78 2x" width="1000"/></a><figcaption>In motion</figcaption></figure>
-<figure><a href="https://unsplash.com/photos/a-busy-city-street-filled-with-lots-of-traffic-4y29XLBtuDY" target="_blank" rel="noopener"><img alt="Busy city street filled with traffic" decoding="async" height="750" loading="lazy" src="https://images.unsplash.com/photo-1700408194645-9b30eb2faa64?auto=format&amp;fit=crop&amp;w=640&amp;q=76" srcset="https://images.unsplash.com/photo-1700408194645-9b30eb2faa64?auto=format&amp;fit=crop&amp;w=1000&amp;q=78 2x" width="1000"/></a><figcaption>City rhythm</figcaption></figure>
-<figure><a href="https://unsplash.com/photos/a-wall-with-paintings-and-a-staircase-WKIsxwyuW1Y" target="_blank" rel="noopener"><img alt="Wall with paintings and staircase" decoding="async" height="1333" loading="lazy" src="https://images.unsplash.com/photo-1659368324593-5a0bd531f73a?auto=format&amp;fit=crop&amp;w=640&amp;q=76" srcset="https://images.unsplash.com/photo-1659368324593-5a0bd531f73a?auto=format&amp;fit=crop&amp;w=1000&amp;q=78 2x" width="1000"/></a><figcaption>Art & architecture</figcaption></figure>
-  </div>
-  <div class="deck-tools" hidden>
-    <button class="browse-grid" type="button">View all</button>
-    <span class="position" aria-live="polite"></span>
-    <button aria-label="Previous postcard"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button aria-label="Next postcard"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-  </div>
-  </div>
 </section>
 <section class="chapter split" id="about">
   <div><img class="portrait" src="https://www.lightreach.io/assets/jc-D1Cs4i-U.png" alt="JC Bayocot" width="120" height="120" loading="lazy"><h2>Behind the work</h2>
