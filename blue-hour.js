@@ -31,24 +31,23 @@ void main(){
  seed=(seed^(seed>>16u))*2246822519u;
  seed=(seed^(seed>>13u))*3266489917u;
  float grain=float(seed>>9u)/8388608.-.5;
- float h=0.,light=1.,shine=0.,mask=1.;
- float aspect=res.x/res.y;
- vec2 p=vec2(x*aspect,y);
 
-   float w=45.*dpr;
-   float rib=fract(pix.x/w);
-   float u=x+(rib-.5)*1.65*w/res.x;
-   float v=y+(rib-.5)*.095;
-   float dist=length(vec2((u-1.07)*1.06,(v-.11-.13*sin(t))*.68));
-   h=1.05-dist*1.43+.048*cos(t);
-   light=1.-.28*pow(rib,3.);
-   shine=.14*exp(-rib*30.);
-   mask=smoothstep(.09,.67,x);
- vec3 rgb=paint(h+grain*.0014)*light+shine;
- float shade=mix(.16,1.,smoothstep(.17,.82,x));
- if(aspect<.86)shade*=.4+.6*smoothstep(.0,.33,abs(y-.50));
-
- color=vec4(clamp(mix(paint(0.),rgb,mask*shade)+grain/300.,0.,1.),1.);
+ // A moving off-edge light behind fixed, cylindrical flutes.
+ float pitch = 45. * dpr;
+ float rib = fract(pix.x / pitch);
+ float normal = 2. * rib - 1.;
+ float bend = normal * (.56 + .36 * normal * normal);
+ vec2 lens = vec2(bend * pitch / res.x, .066 * bend);
+ vec2 center = vec2(1.035 + .088 * cos(t), .12 + .20 * sin(t));
+ vec2 delta = (vec2(x,y) + lens - center) * vec2(1.16,.64);
+ float h = 1.025 - 1.35 * length(delta);
+ float transmission = 1. - .33 * pow(rib, 3.) - .07 * exp(-rib*10.);
+ float rim = .22 * exp(-rib * 38.) + .055 * exp(-rib*6.);
+ float glint = exp(-25. * pow(abs(x - .76 - .19*sin(t)),2.));
+ float reveal = smoothstep(.32,.71,x);
+ if(res.x/dpr < 540.) reveal *= .42 + .58*smoothstep(.62,.84,x);
+ vec3 glass = paint(h + grain*.0014) * transmission + rim * (.55 + glint);
+ color = vec4(clamp(mix(paint(0.),glass,reveal),0.,1.),1.);
 }
 `;
 function lab(hex){
@@ -88,7 +87,7 @@ function resize() {
 }
 function animate(now) {
   if (now-last >= 33) {
-    if (last) seconds += Math.min(.1,(now-last)/1000);
+    if (last) seconds += (now-last)/1000;
     last = now;
     draw();
   }
