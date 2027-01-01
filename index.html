@@ -52,6 +52,7 @@
 }
 </script><link rel="preload" href="assets/instrument.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="journal.css?v=photo-tuning">
 <link rel="stylesheet" href="product.css?v=photo-tuning">
 <script type="module" src="wall.js"></script>
@@ -64,8 +65,13 @@
   <a class="mark" href="#home" aria-label="JC Bayocot home">
     JC Bayocot
   </a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#verification">Notes</a><a href="#personal">Photography</a><a href="#about">About</a></nav>
-  <a class="contact-link" href="#contact">Get in touch ↗</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#verification">Notes</a><a href="#personal"><span class="photo-long">Photography</span><span class="photo-short">Photos</span></a><a href="#about">About</a></nav>
+  <a class="contact-link" href="#contact" aria-label="Get in touch">Get in touch ↗<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
+  <div class="themes" role="group" aria-label="Appearance">
+    <button type="button" data-mode="light" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+    <button type="button" data-mode="dark" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg></button>
+    <button type="button" data-mode="system" aria-label="System theme" title="Follow device theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button>
+  </div>
 </header>
 <main id="main">
 <section class="cover" aria-labelledby="name">
