@@ -3,20 +3,26 @@
   const system = matchMedia('(prefers-color-scheme: dark)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const key = 'jc:appearance';
-  let mode = 'system';
-  try {
-    const saved = localStorage.getItem(key);
-    if (['dark', 'light'].includes(saved)) mode = saved;
-  } catch { /* Private browsing can block storage. */ }
+  function readMode(fallback = 'light') {
+    try {
+      const saved = localStorage.getItem(key);
+      return ['light', 'dark', 'system'].includes(saved) ? saved : 'light';
+    } catch {
+      return fallback;
+    }
+  }
+  let mode = readMode();
 
   function resolve() {
     return mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
   }
 
   function apply() {
-    root.dataset.theme = resolve();
+    const theme = resolve();
+    root.dataset.theme = theme;
+    root.style.colorScheme = 'only ' + theme;
     const logo = document.querySelector('.setmaker picture source');
-    if (logo) logo.media = resolve() === 'dark' ? 'all' : 'not all';
+    if (logo) logo.media = theme === 'dark' ? 'all' : 'not all';
     for (const button of document.querySelectorAll('.themes button')) {
       button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     }
@@ -47,10 +53,23 @@
   reduced.addEventListener('change', () => current?.skipTransition());
   apply();
   system.addEventListener('change', () => { if (mode === 'system') apply(); });
-  document.addEventListener('DOMContentLoaded', () => {
+  // Handle input even if the gallery module is still loading.
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.themes button');
+    if (button) change(button, event);
+  });
+  document.addEventListener('readystatechange', () => {
+    if (document.readyState === 'interactive') apply();
+  });
+  function restore() {
+    current?.skipTransition();
+    mode = readMode(mode);
     apply();
-    for (const button of document.querySelectorAll('.themes button')) {
-      button.addEventListener('click', event => change(button, event));
-    }
+  }
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restore();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) restore();
   });
 })();
