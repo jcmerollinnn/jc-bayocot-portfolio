@@ -1,11 +1,11 @@
-.cover{background:#0b0b0b;padding:0;height:100svh;min-height:640px;display:block;overflow:hidden}
-header{height:72px}
+.cover{background:#0b0b0b;padding:0;height:100dvh;min-height:360px;display:block;overflow:hidden}
+
 .cover>div:first-child{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center}
 .cover h1{font-size:48px;margin:0}
 .cover .intro{display:none}
 .cover .actions{grid-column:2;grid-row:1/3;margin:0}
 .cover .role{font-size:15px;color:#ccc}
-#personal{position:absolute;inset:72px 0 116px;touch-action:pan-y pinch-zoom;scroll-margin-top:72px}
+#personal{position:absolute;inset:0;touch-action:pan-y pinch-zoom;scroll-margin-top:0}
 #wall,#wall button,#wall img,#spot{position:absolute}
 #wall{inset:0;overflow:visible}
 #wall button{padding:0;border:none;background:none;cursor:zoom-in;color:white}
@@ -38,11 +38,8 @@ body:has(#viewer[open]) :is(header,.social.dock,.cover>div:first-child){visibili
 #viewer output:not(:empty){padding:6px 12px;bottom:62px}
 @media(max-width:1050px){
  .cover>div:first-child{bottom:104px}
- #personal{bottom:196px}
 }
 @media(max-width:700px){
- header{height:auto}
- #personal{top:106px;scroll-margin-top:106px;bottom:170px}
  .cover>div:first-child{bottom:88px;width:92%}
  .cover h1{font-size:34px}
  .cover .role{font-size:12px}
@@ -62,7 +59,6 @@ body:has(#viewer[open]) :is(header,.social.dock,.cover>div:first-child){visibili
  #photo-title{font-size:25px}
 }
 @media(prefers-reduced-motion:reduce){#wall img,#spot{transition:none}}
-/* Keep moving prints clear of the portfolio links. */
 #personal{overflow:clip}
 body:has(#viewer[open]) #personal{overflow:visible}
 #wall{cursor:zoom-in}
@@ -71,7 +67,6 @@ body:has(#viewer[open]) #personal{overflow:visible}
  #viewer[open] :is(.tools,.links,.browse,#genre,#credit,#photo-title){animation:develop .32s .21s both}
  @keyframes develop{from{opacity:0;transform:translateY(6px)}}
 }
-@media(max-width:760px){#personal{top:106px;scroll-margin-top:106px}}
 #wall .seam{position:absolute;inset:0 auto auto 0;pointer-events:none}
 #wall .seam img{transition:none}
 #wall img{transition:transform .23s ease-out,opacity .15s}
@@ -101,3 +96,72 @@ body:has(#viewer[open]) #personal{overflow:visible}
 /* Transfer the preview directly to the viewer without leaving a fading copy. */
 body:has(#viewer[open]) #spot{transition:none;display:none}
 #viewer[open]{transition:none}
+
+/* The wall runs behind both docks. Only the links intercept the pointer. */
+header,.social.dock{
+ --ink:#fff;--paper:#151515;--gray:#ddd;--hover:#ffffff18;--edge:#ffffff26;
+ background:rgba(22,22,23,.86);color:white;border:1px solid var(--edge);
+ backdrop-filter:blur(18px);box-shadow:0 4px 16px #0002,inset 0 1px #ffffff0a;
+ border-radius:40px
+}
+header{
+ position:fixed;top:max(16px,env(safe-area-inset-top));width:fit-content;height:auto;
+ max-width:calc(100% - 24px);padding:4px 20px;gap:24px;flex-wrap:nowrap;
+ font-size:14px;white-space:nowrap
+}
+header nav{gap:20px;width:auto;order:0}
+header a{display:flex;align-items:center;min-height:44px}
+header .mark{font-size:17px}
+header .contact-link{padding:0}
+main>section[id]{scroll-margin-top:88px}
+.cover>div:first-child{
+ z-index:1;pointer-events:none;width:calc(100% - 64px);bottom:var(--dock-gap);
+ text-shadow:0 2px 8px #0009
+}
+.cover>div:first-child::before{
+ content:"";position:absolute;inset:-96px -32px calc(-1 * var(--dock-gap));z-index:-1;
+ background:linear-gradient(transparent,#0009 52%,#000d)
+}
+.cover .role{color:#fff}
+.cover .actions{pointer-events:auto;gap:16px;text-shadow:none}
+.cover .primary,.cover .download{padding:12px 16px;border-radius:8px}
+.cover .download{background:#141414dc;color:white;text-decoration:none}
+@media(max-width:940px){
+ .cover>div:first-child{bottom:calc(76px + var(--dock-gap));width:calc(100% - 40px)}
+ .cover>div:first-child::before{bottom:calc(-76px - var(--dock-gap))}
+}
+@media(max-width:680px){
+ header{padding:2px 16px;gap:14px;font-size:13px}
+ header .mark{display:none}
+ header nav{gap:14px}
+ .cover>div:first-child{width:calc(100% - 32px)}
+ .cover .actions{gap:4px;align-items:stretch}
+ .cover .primary,.cover .download{padding:8px 12px;text-align:center}
+}
+@media(max-width:370px){
+ header{gap:8px;padding-inline:10px;font-size:12px}
+ header nav{gap:8px}
+}
+@media(max-height:520px) and (min-width:600px){
+ .cover>div:first-child{bottom:var(--dock-gap);width:calc(100% - 24px)}
+ .cover h1{font-size:30px}
+ .cover .role{font-size:12px}
+ .cover .actions{flex-direction:column;gap:4px;font-size:12px}
+ .cover .primary,.cover .download{padding:6px 8px}
+ .social.dock{padding:4px;gap:0}
+ .dock a{width:36px}
+}
+#work{scroll-margin-top:0;padding-block:96px 24px}
+#verification{padding-top:24px}
+@media(max-width:940px){
+ #work{padding-block:88px 16px}
+ #verification{padding-top:16px}
+}
+/* Leave a landing area for the social dock between Notes and About. */
+@media(max-width:940px) and (orientation:portrait){
+ #verification{padding-bottom:clamp(96px,calc(100svh - 680px),164px);padding-top:32px}
+}
+@media(min-width:701px) and (max-width:940px) and (orientation:portrait){
+ #work .entry{padding-block:40px}
+ #verification{grid-template-columns:1fr;gap:24px}
+}
