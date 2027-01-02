@@ -34,33 +34,16 @@ for(const el of viewer.querySelectorAll('[aria-label]')){
  el.title=el.ariaLabel;
  el.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[el.title]+'"/></svg>';
 }
-// Use one clock for the sparse first prints, focal print and fill-in.
-let opening=true,firstReady=0,featureTimer,featureAnimation;
+// Use one clock for the staggered wall entrance.
+let opening=true,firstReady=0;
 const reveals=new Set();
 function handOff(){
  opening=false;
- clearTimeout(featureTimer);
 }
 function finishIntro(){
  handOff();
- featureAnimation?.cancel();
  for(const animation of reveals)animation.cancel();
  reveals.clear();
-}
-function featureCenter(){
- if(!opening||viewer.open||index>=0||scrollY>innerHeight*.35||reduced.matches||document.hidden)return;
- if(!width){featureTimer=setTimeout(featureCenter,16);return}
- const cx=width/2,cy=height/2;
- const distance=t=>Math.hypot(t.x-cx,t.y-cy);
- const ready=tiles.filter(t=>t.img.naturalWidth>0);
- const closest=ready.find(t=>t===tiles[coverIndex])??ready.sort((a,b)=>distance(a)-distance(b))[0];
- if(!closest)return;
- handOff();
- preview(tiles.indexOf(closest),cx,cy);
- positionSpot();
- featureAnimation=spot.animate([
-  {scale:.42,opacity:0},{scale:1,opacity:1}
- ],{duration:420,easing:'cubic-bezier(.22,.64,.26,1)'});
 }
 function reveal(button,i){
  if(reduced.matches||viewer.open||scrollY>innerHeight*.35||document.hidden)return;
@@ -68,9 +51,8 @@ function reveal(button,i){
  if(!firstReady){
   if(!opening)return;
   firstReady=now;
-  featureTimer=setTimeout(featureCenter,120);
  }
- // Let scattered prints lead, then fill the gaps as the center comes into focus.
+ // Let scattered prints lead, then fill the gaps.
  const rank=i*19%photos.length;
  const delay=rank<16?rank*6:150+(rank-16)*5;
  const elapsed=now-firstReady;
@@ -297,7 +279,7 @@ function hit(cx,cy,sticky){
  return result;
 }
 wall.onpointermove=e=>{
- if(e.pointerType!=='mouse'||viewer.open)return;
+ if(e.pointerType!=='mouse'||viewer.open||(!e.movementX&&!e.movementY))return;
  handOff();
  const rect=wall.getBoundingClientRect(),cx=e.clientX-rect.left,cy=e.clientY-rect.top;
  preview(hit(cx,cy,true),cx,cy);
@@ -398,12 +380,7 @@ function centerOn(i,from,animate=false,previousSize=null){
   }
  }
 }
-let cursor=null;
-viewer.addEventListener('pointermove',e=>{
- if(e.pointerType==='mouse')cursor={x:e.clientX,y:e.clientY};
-});
 function openPhoto(i,clientX,clientY){
- cursor=index===i&&clientX!==undefined?{x:clientX,y:clientY}:null;
  if(viewer.open)return;
  const from=(index===i?spot:tiles[i].img).getBoundingClientRect();
  finishIntro();
@@ -433,11 +410,7 @@ viewer.onclose=()=>{
  stopTravel();
  photoFrame.style.transform='none';
  alignRows();reset();selected=-1;resume();
- const rect=wall.getBoundingClientRect();
- if(cursor&&cursor.x>=rect.left&&cursor.x<rect.right&&cursor.y>=rect.top&&cursor.y<rect.bottom){
-  const x=cursor.x-rect.left,y=cursor.y-rect.top;
-  preview(hit(x,y,false),x,y);
- }else if(matchMedia('(hover:hover)').matches&&document.activeElement?.matches('#wall button:focus-visible')){
+ if(matchMedia('(hover:hover)').matches&&document.activeElement?.matches('#wall button:focus-visible')){
   preview(tiles.findIndex(t=>t.button===document.activeElement));
  }
 };
